@@ -33,9 +33,9 @@ unexpected reactions", and it must be made only from original animation:
 - Vary the hook (`line1` uses `*...*` for the yellow highlight), the round pills, `headline`
   and `hint`, the twist texts and the outro question so runs don't look copy-pasted.
 - `youtube.title` is also the Short's caption (on a Short the title is the text shown under the
-  video, so the two are always the same). Write a short, honest hook with 1–2 emoji, then as many
-  hashtags as fit (usually 7–8), all within **100 characters**, YouTube's title limit (count each
-  emoji as 2). Hashtags: `#shorts` first, then the topic hashtag (for example `#adventcalendar`),
+  video, so the two are always the same), styled like the advent-calendar Short: a short, honest
+  hook in Title Case with one ALL-CAPS word and 1–2 emoji, then as many hashtags as fit (usually
+  6–8), all within **100 characters**, YouTube's title limit (count each emoji as 2). Hashtags: `#shorts` first, then the topic hashtag (for example `#adventcalendar`),
   then others that relate to this video; no repeats. Example:
   `Advent Calendar Gets WILDER 😱 #shorts #adventcalendar #christmas #plottwist #funny #chaos #viral`.
   `youtube.description`: 3–6 short lines (hook, comment call to action, follow line), then the
