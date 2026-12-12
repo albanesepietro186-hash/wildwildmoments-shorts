@@ -16,10 +16,12 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import core as C  # noqa: E402
 from advent_calendar import AdventCalendar  # noqa: E402
+from bottle_stack import BottleStack  # noqa: E402
 from copy_the_monkey import CopyTheMonkey  # noqa: E402
 from pick_a_door import PickADoor  # noqa: E402
 
-TEMPLATES = {"pick_a_door": PickADoor, "advent_calendar": AdventCalendar, "copy_the_monkey": CopyTheMonkey}
+TEMPLATES = {"pick_a_door": PickADoor, "advent_calendar": AdventCalendar, "copy_the_monkey": CopyTheMonkey,
+             "bottle_stack": BottleStack}
 
 
 def main():

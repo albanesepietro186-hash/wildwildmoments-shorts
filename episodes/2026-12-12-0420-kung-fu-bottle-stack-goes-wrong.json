@@ -1,0 +1,36 @@
+{
+  "template": "bottle_stack",
+  "slug": "2026-12-12-0420-kung-fu-bottle-stack-goes-wrong",
+  "trend": "Kung Fu Bottle Stack: on NewEngen's 'Top TikTok Trends This Week' and its Instagram trends list (both updated Dec 11, 2026): people take turns setting one more bottle on a stack (every other one upside down) and backing away with a dramatic kung fu move until the stack stands or topples; the Reels version is a kung fu kick or chop at the bottles. Done as an escalating turn-based challenge with fails + wait-for-the-twist ending (new bottle_stack template), no music from the trend",
+  "seed": 12,
+  "hook": {"line1": "KUNG FU *BOTTLE STACK*", "line2": "DON'T *DROP IT*", "pill": "WAIT FOR THE LAST BOTTLE ", "pill_emoji": "👀"},
+  "players": [
+    {"name": "RED", "color": "#ef4444"},
+    {"name": "BLUE", "color": "#3b82f6"},
+    {"name": "GREEN", "color": "#22c55e"}
+  ],
+  "turns": [
+    {"player": 0, "pose": "crane", "shout": "HI-YAH!"},
+    {"player": 1, "pose": "horse_chop", "shout": "HUAH!"},
+    {"player": 2, "pose": "high_kick", "event": "wobble", "label": "IT'S WOBBLING...", "result": "STILL STANDING?!"},
+    {"player": 0, "pose": "tiger", "shout": "EASY!"},
+    {"player": 1, "pose": "crane", "shout": "SMOOTH!"},
+    {"player": 2, "pose": "horse_chop", "event": "wobble", "label": "UH OH...", "result": "PHEW!"},
+    {"player": 0, "pose": "high_kick", "shout": "TOO EASY!"},
+    {"player": 1, "pose": "tiger", "shout": "NAILED IT!", "event": "bonk", "label": "BONK!", "result": "BLUE IS OUT!"},
+    {"player": 2, "pose": "crane", "shout": "STILL EASY!"},
+    {"player": 0, "pose": "high_kick", "shout": "HI-YAH!", "event": "slip", "label": "SLIPPED!", "result": "RED IS OUT!"}
+  ],
+  "final": {"pill": "FINAL BOTTLE", "pose": "tiger", "intro": "ONE BOTTLE LEFT...", "go": "ALL THE WAY *UP?!*",
+            "win": "GREEN ACTUALLY DID IT?!", "wait": "WAIT...", "uhoh": "NO NO NO NO...", "crash": "TIMBER!!!"},
+  "twist": {"plot": "PLOT TWIST:", "reveal": "THE *PIGEON* WON", "sub": "ZERO KUNG FU NEEDED ", "sub_emoji": "🐦"},
+  "outro": {"question": "WHO'S THE REAL *MASTER?*",
+            "picks": [["🔴", "RED"], ["🔵", "BLUE"], ["🟢", "GREEN"], ["🐦", "PIGEON"]],
+            "cta": "COMMENT YOUR PICK ", "cta_emoji": "👇",
+            "follow": "FOLLOW FOR MORE WILD MOMENTS ", "follow_emoji": "🌪"},
+  "youtube": {
+    "title": "Kung Fu Bottle Stack Goes WRONG 😱 #shorts #bottlestack #kungfu #challenge #plottwist #funny #fail",
+    "description": "Leap up, add a bottle, land a kung fu pose… then do it again, higher 🥋\nThe tower gets taller, the jumps get crazier… wait for the last bottle 😱\n\nWho's the real master? Comment your pick 👇\nFollow @thewildwildmoments for more wild moments 🌪️\n\n#shorts #bottlestack #bottlestackchallenge #kungfu #kungfuchallenge #bottlechallenge #challenge #plottwist #waitforit #cartoon #viral #trending #funny #animation #wildwildmoments",
+    "tags": ["kung fu bottle stack", "bottle stack challenge", "kung fu challenge", "water bottle challenge", "plot twist", "wait for it", "funny cartoon", "animated challenge", "wild moments"]
+  }
+}

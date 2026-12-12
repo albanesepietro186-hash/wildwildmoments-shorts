@@ -70,6 +70,20 @@ commit it with the episode.
 - In `*...*` highlights put punctuation inside the stars (`COPY *THAT?!*`), or a space appears before it.
 - Stills: `--stills 1.9 3.9 5.9 8.9 19.2 29.6 40.3 43.9 47.5 53.5`.
 
+`bottle_stack` rules (kung-fu bottle-stack challenge, see `episodes/2026-12-12-0420-kung-fu-bottle-stack-goes-wrong.json`):
+- 3 `players` and 9–11 `turns`, played in order. Each turn is `{player, pose, shout}`; `pose` is the kung-fu
+  pose they land in: `crane`, `high_kick`, `horse_chop` or `tiger`. Every turn the player leaps up with one more
+  bottle (every other one upside down), backflips down and lands the pose; the camera pulls back as it grows.
+- Optional `event` with `label` and `result`: `wobble` (the tower sways and survives, e.g. "STILL STANDING?!"),
+  `bonk` (their bottle falls back on their head) or `slip` (they slip on the landing). `bonk` and `slip` put that
+  player out and need a `result` such as "BLUE IS OUT!". A bonked bottle doesn't count, so the next turn tries
+  the same bottle number again. Exactly one player must be left for the `final`; spread the events out (one
+  every 5–8 s) and vary who goes out and how. The template asserts if the turns don't fit; use 9–11 turns.
+- `final`: the last player's giant leap tops the tower (`intro`, `go`, `win`), then a pigeon lands on the top
+  bottle and the whole tower falls (`wait`, `uhoh`, `crash`); `twist` texts, `outro.picks` as `[emoji, text]`.
+- The trend's song is licensed: never use it. All music and sounds here are synthesized.
+- Stills: `--stills 1.9 4.3 9.4 13.9 18.0 24.2 31.3 34.0 35.3 37.6 41.1 42.6 43.0 47.0 49.6 55.5`.
+
 ## 5. Render and check
 ```
 python3 engine/make_short.py episodes/<file>.json /home/claude/out/stills --stills 1.9 5.6 9.4 14.2 41.6 46.4 51.8 57.0

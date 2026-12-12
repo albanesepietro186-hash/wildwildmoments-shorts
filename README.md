@@ -4,8 +4,8 @@ Automation for the WildWildMoments YouTube channel: every 3 hours a scheduled Cl
 what's trending on YouTube Shorts, renders an original 60-second 720p animated Short with the engine
 here, puts the file on the `drop` branch, and posts it through Zapier's YouTube connection.
 
-- `engine/`: renderer (`make_short.py`, templates such as `pick_a_door.py`, `advent_calendar.py` and
-  `copy_the_monkey.py`, `core.py`, `audio.py`).
+- `engine/`: renderer (`make_short.py`, templates such as `pick_a_door.py`, `advent_calendar.py`,
+  `copy_the_monkey.py` and `bottle_stack.py`, `core.py`, `audio.py`).
   All visuals are drawn in code; all music and sound effects are synthesized.
 - `episodes/`: one JSON spec per Short, plus `log.md` with what was posted.
 - `assets/fonts/`: Anton, Inter and Noto Color Emoji, each under the SIL Open Font License.
