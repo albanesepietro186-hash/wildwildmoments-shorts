@@ -59,6 +59,17 @@ commit it with the episode.
   `seed` shuffles where the numbers sit. `outro.picks`: 4 day numbers shown as comment options.
 - Stills: `--stills 1.9 4.2 26.6 35.5 45.5 46.8 47.9 50.6 57.5 59.97`.
 
+`copy_the_monkey` rules (pose-copy game with a twist, see `episodes/2026-12-12-0120-copy-the-monkey-gets-impossible.json`):
+- 3 `players` (name + colour), 3 `rounds`, then a `final`. Each `pose` is one of the template's landing
+  poses: `splits_sit`, `side_flop`, `headstand`, `one_hand`, `star_flop`, `frog_sit`. Escalate, with the
+  hardest one in the final.
+- `fails` lists who is out in that round and how: `mirror` (wrong side), `topple` (falls over) or `late`
+  (too slow), each with a short `label`. Exactly one player must reach the final; vary who fails.
+- Every round needs a `secret` (`giggle`, `peek` or `wave`): the monkey's hidden move. The twist reveals
+  it was alive and the outro asks viewers which round it moved in, so the answer must be true.
+- In `*...*` highlights put punctuation inside the stars (`COPY *THAT?!*`), or a space appears before it.
+- Stills: `--stills 1.9 3.9 5.9 8.9 19.2 29.6 40.3 43.9 47.5 53.5`.
+
 ## 5. Render and check
 ```
 python3 engine/make_short.py episodes/<file>.json /home/claude/out/stills --stills 1.9 5.6 9.4 14.2 41.6 46.4 51.8 57.0

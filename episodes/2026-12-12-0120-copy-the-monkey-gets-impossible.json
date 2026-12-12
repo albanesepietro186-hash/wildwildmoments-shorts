@@ -1,0 +1,35 @@
+{
+  "template": "copy_the_monkey",
+  "slug": "2026-12-12-0120-copy-the-monkey-gets-impossible",
+  "trend": "Copy the Monkey challenge: #1 in NewEngen's 'Top TikTok Trends This Week' (updated Dec 11, 2026), also on its Instagram list: a stuffed monkey is tossed and everyone must drop into the exact pose it lands in; for the holidays, offices and families swap in an elf toy. Done as a holiday edition + wait-for-the-twist / rewatch-to-spot-it format (new copy_the_monkey template)",
+  "seed": 5,
+  "hook": {"line1": "COPY THE *MONKEY*", "line2": "OR YOU'RE *OUT*", "pill": "WAIT FOR THE FINAL ROUND ", "pill_emoji": "👀"},
+  "players": [
+    {"name": "RED", "color": "#ef4444"},
+    {"name": "BLUE", "color": "#3b82f6"},
+    {"name": "GREEN", "color": "#22c55e"}
+  ],
+  "hint": "TRY IT TOO ",
+  "hint_emoji": "🤸",
+  "rounds": [
+    {"pill": "ROUND 1", "title": "HERE IT GOES!", "pose": "splits_sit", "headline": "COPY IT!",
+     "fails": [], "result": "EVERYONE'S SAFE!", "secret": "giggle"},
+    {"pill": "ROUND 2 · HARDER", "title": "HIGHER!", "pose": "side_flop", "headline": "COPY THAT!",
+     "fails": [{"player": 0, "how": "mirror", "label": "WRONG SIDE!"}], "result": "RED IS OUT!", "secret": "peek"},
+    {"pill": "ROUND 3 · NO WAY", "title": "UH OH...", "pose": "headstand", "headline": "UPSIDE DOWN?!",
+     "fails": [{"player": 2, "how": "topple", "label": "TIPPED OVER!"}], "result": "GREEN IS OUT!", "secret": "wave"}
+  ],
+  "final": {"pill": "FINAL ROUND", "intro": "ONE LEFT...", "pose": "one_hand", "headline": "COPY *THAT?!*",
+            "hint": "NO WAY... ", "hint_emoji": "😬",
+            "win": "HE ACTUALLY DID IT?!", "wait": "WAIT...", "copying": "IT'S COPYING HIM?!"},
+  "twist": {"plot": "PLOT TWIST:", "reveal": "THE MONKEY WAS *ALIVE*", "sub": "THE WHOLE TIME ", "sub_emoji": "👀"},
+  "outro": {"question": "DID YOU SEE IT *MOVE?*",
+            "picks": [["🐵", "ROUND 1"], ["🐵", "ROUND 2"], ["🐵", "ROUND 3"], ["🙈", "NEVER"]],
+            "cta": "COMMENT THE ROUND ", "cta_emoji": "👇",
+            "follow": "FOLLOW FOR MORE WILD MOMENTS ", "follow_emoji": "🌪"},
+  "youtube": {
+    "title": "Copy The Monkey Gets IMPOSSIBLE 😱 #shorts #copythemonkey #challenge #plottwist #funny #fail #viral",
+    "description": "The monkey flies, lands in a pose… copy it or you're OUT 🐵\nRound 1 is easy. Round 3 is upside down. The final round? Watch the monkey 👀\n\nDid you see it move? Comment the round 👇\nFollow @thewildwildmoments for more wild moments 🌪️\n\n#shorts #copythemonkey #copythemonkeychallenge #copythepose #challenge #holidaygames #christmas #plottwist #waitforit #cartoon #viral #trending #funny #animation #wildwildmoments",
+    "tags": ["copy the monkey", "copy the monkey challenge", "copy the pose challenge", "holiday party games", "plot twist", "wait for it", "funny cartoon", "christmas animation", "wild moments"]
+  }
+}
