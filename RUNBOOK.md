@@ -32,9 +32,14 @@ unexpected reactions", and it must be made only from original animation:
   1–3 words. Every emoji must exist in Noto Color Emoji (no flags, no ZWJ sequences).
 - Vary the hook (`line1` uses `*...*` for the yellow highlight), the round pills, `headline`
   and `hint`, the twist texts and the outro question so runs don't look copy-pasted.
-- `youtube.title`: at most 70 characters, 1–2 emoji, ends with `#shorts`.
-  `youtube.description`: 3–6 short lines (hook, comment call to action, follow line), then
-  `#shorts` plus two relevant hashtags. Honest only: never claim real footage or "not AI".
+- `youtube.title`: at most 80 characters, 1–2 emoji, ends with `#shorts` plus one topic hashtag
+  (for example `#shorts #pickadoor`).
+  `youtube.description`: 3–6 short lines (hook, comment call to action, follow line), then one
+  final line of **12–15 hashtags**: `#shorts` first, then hashtags for this video's trend, theme
+  and format, then a few broad ones (`#viral #trending #funny #animation`), ending with
+  `#wildwildmoments`. Every hashtag must relate to the video (unrelated hashtags count as
+  misleading metadata on YouTube) and never use more than 15.
+  Honest only: never claim real footage or "not AI".
   `youtube.tags`: 6–10 search phrases.
 
 A different format is fine when the trend clearly calls for one (would you rather, guess the emoji,
@@ -70,7 +75,8 @@ Check it with curl (HTTP 200, same byte size as the local file) before uploading
    with body `{"id": "<VIDEO_ID>", "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": false,
    "containsSyntheticMedia": false, "embeddable": true, "license": "youtube", "publicStatsViewable": true}}`.
 4. "Make API GET Request": `https://www.googleapis.com/youtube/v3/videos?part=status,snippet&id=<VIDEO_ID>`
-   and confirm public, madeForKids false, containsSyntheticMedia false.
+   and confirm public, madeForKids false, containsSyntheticMedia false, and that the description
+   kept all its hashtags.
 
 ## 8. Log it
 Append a row to `episodes/log.md`, commit the episode spec and log to `main`, and push.
