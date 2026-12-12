@@ -32,8 +32,12 @@ unexpected reactions", and it must be made only from original animation:
   1–3 words. Every emoji must exist in Noto Color Emoji (no flags, no ZWJ sequences).
 - Vary the hook (`line1` uses `*...*` for the yellow highlight), the round pills, `headline`
   and `hint`, the twist texts and the outro question so runs don't look copy-pasted.
-- `youtube.title`: at most 80 characters, 1–2 emoji, ends with `#shorts` plus one topic hashtag
-  (for example `#shorts #pickadoor`).
+- `youtube.title` is also the Short's caption (on a Short the title is the text shown under the
+  video, so the two are always the same). Write a short, honest hook with 1–2 emoji, then as many
+  hashtags as fit (usually 7–8), all within **100 characters**, YouTube's title limit (count each
+  emoji as 2). Hashtags: `#shorts` first, then the topic hashtag (for example `#adventcalendar`),
+  then others that relate to this video; no repeats. Example:
+  `Advent Calendar Gets WILDER 😱 #shorts #adventcalendar #christmas #plottwist #funny #chaos #viral`.
   `youtube.description`: 3–6 short lines (hook, comment call to action, follow line), then the
   description must END with one line of **exactly 15 hashtags** (count them): `#shorts` first,
   then hashtags for this video's trend, theme and format, then a few broad ones
