@@ -65,6 +65,20 @@ def rasterize(svg, w, h):
     return im
 
 
+def build_levels(svg, ww, wh, max_zoom):
+    """Raster pyramid of the SVG: enough pixels for the closest view, then 1/2 and 1/4 for wide ones.
+    -> ([(px per unit, cairo surface)], average colour used outside the picture)"""
+    max_s = max_zoom * 1.06 * W / ww
+    rs = min(max_s, 5200 / max(ww, wh))
+    full = rasterize(svg, int(round(ww * rs)), int(round(wh * rs)))
+    levels, im, k = [], full, rs
+    for _ in range(3):
+        levels.append((k, C.to_surface(im)))
+        k /= 2
+        im = im.resize((max(1, im.width // 2), max(1, im.height // 2)), Image.LANCZOS)
+    return levels, tuple(np.asarray(full.resize((1, 1), Image.BOX))[0, 0, :3] / 255.0)
+
+
 class RevealExplore:
     def __init__(self, spec, spec_dir=None):
         self.spec = spec
@@ -85,18 +99,7 @@ class RevealExplore:
         assert self.particles in PARTICLES
         self.cover = spec.get("reveal", {}).get("cover", "clouds")
         assert self.cover in ("clouds", "leaves")
-        # raster pyramid: enough pixels for the closest view, then 1/2 and 1/4 for the wide ones
-        max_s = max(v[2] for v in views) * 1.06 * W / self.WW
-        rs = min(max_s, 5200 / max(self.WW, self.WH))
-        full = rasterize(self.svg, int(round(self.WW * rs)), int(round(self.WH * rs)))
-        self.levels = []
-        im, k = full, rs
-        for _ in range(3):
-            self.levels.append((k, C.to_surface(im)))
-            k /= 2
-            im = im.resize((max(1, im.width // 2), max(1, im.height // 2)), Image.LANCZOS)
-        avg = np.asarray(full.resize((1, 1), Image.BOX))[0, 0, :3] / 255.0
-        self.edge = tuple(avg)
+        self.levels, self.edge = build_levels(self.svg, self.WW, self.WH, max(v[2] for v in views))
         rnd = random.Random(spec.get("seed", 5))
         self.cover_bits = [(rnd.uniform(-60, 780), rnd.uniform(-80, 1360), rnd.uniform(150, 260), rnd.uniform(0, 6.28))
                            for _ in range(26)]

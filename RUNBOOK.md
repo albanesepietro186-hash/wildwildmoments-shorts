@@ -10,6 +10,11 @@ workspace; this repo is the hand-off point between that workspace and Zapier.
   Pillow and `rsvg-convert` (renders the reveal_explore SVGs) are already in the workspace; if `rsvg-convert`
   is ever missing, `pip install --break-system-packages cairosvg` and the template uses that instead.
   Fonts live in `assets/fonts` (all SIL OFL).
+- The narrated history Shorts need Piper text-to-speech: `pip install --break-system-packages piper-tts`.
+  `engine/narrator.py` downloads its voice (Piper's LibriTTS "high" model, trained on the LibriTTS audiobook
+  corpus, CC BY 4.0) from the Piper GitHub release into `~/.cache/wwm-voices` the first time it runs.
+  Don't switch to another Piper voice without checking its MODEL_CARD licence: Lessac and Ryan, for
+  example, are research / non-commercial only.
 
 ## 2. Research the trend
 - 4–8 web searches for what is trending on YouTube Shorts in the last few days: formats,
@@ -17,12 +22,22 @@ workspace; this repo is the hand-off point between that workspace and Zapier.
 - Read `episodes/log.md` and do not repeat a theme used in the last 48 hours.
 
 ## 3. Pick a concept
-**Every Short is a reveal-and-explore Short (the user's choice, Dec 12 2026)**, informational like the
-channel's first two Shorts, "A Secret Base in the JUNGLE?!" and "A Zebra WARSHIP?!": one unbelievable thing
-tied to the trend is revealed, then explored part by part with on-screen labels saying what you're looking at,
-building to a twist. No game rounds and no cartoon characters. Use the `reveal_explore` template below; the
-older templates (pick_a_door, advent_calendar, copy_the_monkey, bottle_stack, bouncy_apple, tree_too_big)
-stay in the engine but are not used for new Shorts.
+**Every Short is a narrated history Short (the user's choice, Dec 12 2026)**: historically informational,
+"the most bizarre and crazy facts from history with speaking audio". One bizarre, TRUE story from history
+(or 2-3 closely related facts), told by the narrator with captions: the most surprising detail first as the
+hook, the crazy details, then a twist or punchline. Use the `history_facts` template below. Get inspiration
+from what history content is trending on Shorts (guides list favourites such as the Great Emu War, the
+38-minute Anglo-Zanzibar War, the Boston Molasses Flood, the dancing plague of 1518, medieval animal trials,
+the fake country of Poyais), from anniversaries this week and from seasonal history. Don't redo a story that
+already has an episode. Every fact must be true: check each one against at least two reliable sources
+(encyclopedias, museums, universities, national archives, reputable history publishers), use careful words
+where sources disagree ("reportedly", "about", "claimed"), leave out anything you can't confirm twice, and
+list the sources in the spec. Historical people appear only as generic, anonymous cartoon figures (no
+portraits or likenesses), never living people; no gore, graphic violence, mocking of victims or recent
+tragedies. The narrator is a generic synthetic voice: never present it as a real or historical person
+speaking.
+The older templates (pick_a_door, advent_calendar, copy_the_monkey, bottle_stack, bouncy_apple,
+tree_too_big, reveal_explore) stay in the engine but are not used for new Shorts.
 
 It must fit the channel: "the wildest, craziest, most unbelievable moments, plot twists, fails,
 unexpected reactions", and it must be made only from original animation:
@@ -36,8 +51,27 @@ unexpected reactions", and it must be made only from original animation:
 `episodes/<YYYY-MM-DD-HHMM>-<slug>.json` (plus `<same name>.svg` for reveal_explore), copying the shape of an
 existing episode.
 
-`reveal_explore` rules (see `episodes/2026-12-12-1205-gingerbread-mansion-snow-globe.json` and `.svg`, a
-preview made for the user that was not posted):
+`history_facts` rules (see `episodes/2026-12-12-1230-great-emu-war.json` and `.svg`, the worked example):
+- One original flat-vector SVG illustrates the whole story as several vignettes spread over a big portrait
+  canvas (the example is 2600 x 5300: the farm, the army camp, the dam ambush, the plain, the truck chase).
+  Same drawing rules as reveal_explore below: bold flat cartoon shapes, no text or emoji glyphs inside the SVG,
+  no external images, people as generic figures. Reusable `<g id>` parts with `<use>` keep it short.
+- `hook` (`line1`/`line2` title, `say`, `view`), 4-8 `beats` and a `twist`, each with `say` (what the narrator
+  reads; *stars* highlight words in the captions) and `view` `[x, y, zoom]` (the camera centre; zoom 1 fits the
+  width; about 1.7-3.2 works). Beats may add a `stamp` (place/date pill that stays until the next one, e.g.
+  "WESTERN AUSTRALIA · 1932") and a `big` text (the key fact, e.g. "*20,000* EMUS"). The `twist` has a `label`
+  ("THE RESULT?") and a `reveal` that pops on its last sentence. `outro`: `say` (the comment question, read
+  aloud), `question`, 2-4 `picks`, `cta`, `follow`. `sources`: at least two URLs.
+- Write years plainly (1932: read "nineteen thirty-two") and quantities with commas (10,000); avoid
+  abbreviations and decimals. "..." makes a dramatic pause. Aim for about 110-130 words of narration: the
+  template speeds the narrator up a little or adds pauses so the story ends about 51-53 s in, and stops with an
+  error if the script is too long (cut words).
+- `voice`: `{"speaker": 296, "speed": 0.97}` (a deep, clean male narrator). Captions are timed from the speech.
+- Category 24 (Entertainment) as before, unless the user says otherwise.
+- Stills: just `--stills`. The first render takes a minute while the narration is synthesized; clips are cached.
+
+`reveal_explore` rules (not used for new Shorts; see `episodes/2026-12-12-1205-gingerbread-mansion-snow-globe.json`
+and `.svg`, a preview that was not posted):
 - The subject is an original flat-vector SVG you draw for the episode: `viewBox="0 0 W H"` starting at 0 0,
   portrait, about 2600 x 4600 units. Bold flat shapes, gradients and outlines like the example; clearly a
   cartoon illustration, never photo-like. No text and no emoji glyphs inside the SVG (the template draws all

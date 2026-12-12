@@ -1,0 +1,223 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 2600 5300" width="2600" height="5300">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5aa9e6"/><stop offset="0.7" stop-color="#a8d8f0"/><stop offset="1" stop-color="#ffd9a0"/>
+    </linearGradient>
+    <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d98a4e"/><stop offset="1" stop-color="#a5552c"/>
+    </linearGradient>
+    <linearGradient id="wheat" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6d365"/><stop offset="1" stop-color="#e0a93b"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5fb3e0"/><stop offset="1" stop-color="#2f78b5"/>
+    </linearGradient>
+    <pattern id="stalks" width="40" height="60" patternUnits="userSpaceOnUse">
+      <path d="M8 60 L10 22 M20 60 L22 14 M32 60 L30 26" stroke="#c98a26" stroke-width="4" fill="none"/>
+      <ellipse cx="10" cy="18" rx="4" ry="9" fill="#b97a1c"/><ellipse cx="22" cy="10" rx="4" ry="9" fill="#b97a1c"/>
+      <ellipse cx="30" cy="22" rx="4" ry="9" fill="#b97a1c"/>
+    </pattern>
+
+    <!-- an emu, standing, feet at 0,0, facing right -->
+    <g id="emu">
+      <path d="M-8 -112 L-14 -60 L-22 0 M12 -112 L20 -58 L28 0" fill="none" stroke="#6b5a4a" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M-34 0 H-8 M16 0 H42" stroke="#6b5a4a" stroke-width="9" stroke-linecap="round"/>
+      <ellipse cx="0" cy="-152" rx="74" ry="52" fill="#4a3a2e" stroke="#2a1f17" stroke-width="6"/>
+      <path d="M-55 -150 q20 18 40 4 q20 16 42 2 M-48 -170 q20 14 38 2 q22 12 40 0" fill="none" stroke="#6e5a48" stroke-width="6" stroke-linecap="round"/>
+      <path d="M42 -176 C 62 -200, 62 -232, 84 -252" fill="none" stroke="#2a1f17" stroke-width="26" stroke-linecap="round"/>
+      <path d="M42 -176 C 62 -200, 62 -232, 84 -252" fill="none" stroke="#7d93ad" stroke-width="18" stroke-linecap="round"/>
+      <ellipse cx="90" cy="-258" rx="20" ry="16" fill="#6f86a3" stroke="#2a1f17" stroke-width="5"/>
+      <path d="M106 -264 L132 -257 L106 -250 Z" fill="#2f2f2f"/>
+      <circle cx="94" cy="-263" r="5" fill="#1a1a1a"/><circle cx="96" cy="-265" r="1.8" fill="#ffffff"/>
+    </g>
+    <!-- an emu, running -->
+    <g id="emurun">
+      <path d="M-6 -118 L-40 -70 L-80 -40 M12 -116 L40 -64 L52 0" fill="none" stroke="#6b5a4a" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M-96 -44 L-74 -36 M40 0 H68" stroke="#6b5a4a" stroke-width="9" stroke-linecap="round"/>
+      <g transform="rotate(12 0 -150)">
+        <ellipse cx="0" cy="-152" rx="76" ry="50" fill="#4a3a2e" stroke="#2a1f17" stroke-width="6"/>
+        <path d="M-60 -150 q20 18 40 4 q20 16 42 2 M-52 -170 q20 14 38 2 q22 12 40 0" fill="none" stroke="#6e5a48" stroke-width="6" stroke-linecap="round"/>
+      </g>
+      <path d="M50 -160 C 80 -180, 100 -200, 128 -214" fill="none" stroke="#2a1f17" stroke-width="26" stroke-linecap="round"/>
+      <path d="M50 -160 C 80 -180, 100 -200, 128 -214" fill="none" stroke="#7d93ad" stroke-width="18" stroke-linecap="round"/>
+      <ellipse cx="136" cy="-218" rx="20" ry="15" fill="#6f86a3" stroke="#2a1f17" stroke-width="5"/>
+      <path d="M152 -222 L178 -214 L152 -208 Z" fill="#2f2f2f"/>
+      <circle cx="140" cy="-222" r="5" fill="#1a1a1a"/><circle cx="142" cy="-224" r="1.8" fill="#ffffff"/>
+    </g>
+    <!-- a generic soldier with a slouch hat, feet at 0,0 -->
+    <g id="soldier">
+      <rect x="-22" y="-95" width="18" height="95" rx="6" fill="#5b5236"/><rect x="4" y="-95" width="18" height="95" rx="6" fill="#5b5236"/>
+      <rect x="-34" y="-185" width="68" height="100" rx="18" fill="#8a7d52" stroke="#3b3424" stroke-width="5"/>
+      <path d="M-34 -170 L-52 -110 M34 -170 L52 -110" stroke="#8a7d52" stroke-width="16" stroke-linecap="round"/>
+      <circle cx="0" cy="-212" r="27" fill="#e2b48c" stroke="#3b3424" stroke-width="5"/>
+      <circle cx="-9" cy="-214" r="3.2" fill="#2a1f17"/><circle cx="9" cy="-214" r="3.2" fill="#2a1f17"/>
+      <ellipse cx="0" cy="-234" rx="52" ry="11" fill="#6b5e3c" stroke="#3b3424" stroke-width="4"/>
+      <path d="M-26 -236 Q-24 -266 0 -268 Q24 -266 26 -236 Z" fill="#7a6c46" stroke="#3b3424" stroke-width="4"/>
+      <path d="M8 -244 L46 -236 L46 -226 Z" fill="#6b5e3c"/>
+    </g>
+    <!-- a generic farmer with a wide hat -->
+    <g id="farmer">
+      <rect x="-22" y="-95" width="18" height="95" rx="6" fill="#3f4d63"/><rect x="4" y="-95" width="18" height="95" rx="6" fill="#3f4d63"/>
+      <rect x="-34" y="-185" width="68" height="100" rx="18" fill="#c0563b" stroke="#3b2418" stroke-width="5"/>
+      <path d="M-34 -170 L-50 -112 M34 -170 L50 -112" stroke="#c0563b" stroke-width="16" stroke-linecap="round"/>
+      <circle cx="0" cy="-212" r="27" fill="#e2b48c" stroke="#3b2418" stroke-width="5"/>
+      <circle cx="-9" cy="-214" r="3.2" fill="#2a1f17"/><circle cx="9" cy="-214" r="3.2" fill="#2a1f17"/>
+      <path d="M-10 -200 Q0 -194 10 -200" fill="none" stroke="#2a1f17" stroke-width="3"/>
+      <ellipse cx="0" cy="-234" rx="56" ry="12" fill="#d9b26a" stroke="#3b2418" stroke-width="4"/>
+      <path d="M-28 -236 Q-26 -264 0 -266 Q26 -264 28 -236 Z" fill="#e8c57c" stroke="#3b2418" stroke-width="4"/>
+    </g>
+    <!-- a machine gun on a bipod, pointing right, feet at 0,0 -->
+    <g id="mgun">
+      <path d="M-40 0 L20 -70 L80 0" fill="none" stroke="#2b2b2b" stroke-width="10" stroke-linecap="round"/>
+      <rect x="-90" y="-96" width="250" height="40" rx="18" fill="#3d3d3d" stroke="#1a1a1a" stroke-width="5"/>
+      <rect x="150" y="-84" width="90" height="16" rx="6" fill="#2b2b2b"/>
+      <ellipse cx="10" cy="-104" rx="54" ry="13" fill="#555555" stroke="#1a1a1a" stroke-width="5"/>
+      <path d="M-90 -90 L-150 -70 L-150 -50 L-90 -62 Z" fill="#7a5230" stroke="#1a1a1a" stroke-width="5"/>
+    </g>
+    <!-- a 1930s army truck, wheels on 0, facing right -->
+    <g id="truck">
+      <rect x="0" y="-150" width="430" height="60" rx="8" fill="#5d6b3a" stroke="#22281a" stroke-width="6"/>
+      <path d="M0 -150 V-200 M430 -150 V-200 M0 -200 H430" stroke="#4a5530" stroke-width="10"/>
+      <path d="M430 -90 V-280 Q430 -296 446 -296 H560 Q590 -296 596 -270 L610 -190 H720 Q740 -190 744 -170 L750 -90 Z" fill="#6b7a44" stroke="#22281a" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M458 -270 H556 Q570 -270 574 -256 L584 -200 H458 Z" fill="#cfe6f2" stroke="#22281a" stroke-width="5"/>
+      <rect x="690" y="-170" width="40" height="16" rx="4" fill="#ffe08a"/>
+      <path d="M40 -90 Q120 -150 200 -90 M480 -90 Q560 -150 640 -90" fill="#4a5530"/>
+      <circle cx="120" cy="-40" r="56" fill="#1f1f1f"/><circle cx="120" cy="-40" r="24" fill="#8a8a8a"/>
+      <circle cx="560" cy="-40" r="56" fill="#1f1f1f"/><circle cx="560" cy="-40" r="24" fill="#8a8a8a"/>
+    </g>
+    <g id="crate">
+      <rect x="0" y="-90" width="170" height="90" rx="6" fill="#a8743f" stroke="#4a2f17" stroke-width="6"/>
+      <path d="M0 -60 H170 M0 -30 H170" stroke="#7d5229" stroke-width="5"/>
+      <rect x="60" y="-72" width="50" height="54" fill="#4f5a2e"/>
+    </g>
+    <g id="bush">
+      <circle cx="-30" cy="-20" r="30" fill="#7f9a4b"/><circle cx="10" cy="-34" r="36" fill="#8fab55"/><circle cx="44" cy="-18" r="26" fill="#748f43"/>
+    </g>
+    <g id="dust">
+      <circle cx="0" cy="0" r="46" fill="#e8c9a0" opacity="0.8"/><circle cx="44" cy="-14" r="36" fill="#efd6b2" opacity="0.8"/>
+      <circle cx="-40" cy="-10" r="32" fill="#e2bf92" opacity="0.8"/><circle cx="10" cy="-40" r="30" fill="#f3e0c4" opacity="0.8"/>
+    </g>
+  </defs>
+
+  <!-- sky, sun, hills -->
+  <rect width="2600" height="1500" fill="url(#sky)"/>
+  <circle cx="2100" cy="650" r="230" fill="#fff4c2" opacity="0.5"/><circle cx="2100" cy="650" r="170" fill="#ffe27a"/>
+  <g fill="#ffffff" opacity="0.9">
+    <ellipse cx="500" cy="420" rx="210" ry="60"/><ellipse cx="640" cy="390" rx="140" ry="55"/><ellipse cx="1350" cy="760" rx="240" ry="55"/>
+    <ellipse cx="1500" cy="730" rx="150" ry="50"/>
+  </g>
+  <path d="M0 1260 Q 300 1120 640 1230 Q 980 1110 1380 1220 Q 1800 1100 2200 1230 Q 2420 1180 2600 1230 L2600 1500 L0 1500 Z" fill="#b8865a"/>
+  <rect x="0" y="1360" width="2600" height="3940" fill="url(#soil)"/>
+  <g opacity="0.35" fill="#8a4524">
+    <ellipse cx="300" cy="2420" rx="120" ry="16"/><ellipse cx="1900" cy="3330" rx="160" ry="18"/><ellipse cx="900" cy="3980" rx="140" ry="16"/>
+    <ellipse cx="2300" cy="4500" rx="150" ry="18"/><ellipse cx="1500" cy="2350" rx="110" ry="14"/>
+  </g>
+
+  <!-- the farm: house, windmill and the wheat field -->
+  <rect x="0" y="1480" width="2600" height="760" fill="url(#wheat)"/>
+  <rect x="0" y="1480" width="2600" height="760" fill="url(#stalks)" opacity="0.8"/>
+  <path d="M0 1480 H2600 M0 2240 H2600" stroke="#7a4a26" stroke-width="10"/>
+  <g stroke="#6b3f1f" stroke-width="14" stroke-linecap="round">
+    <path d="M60 1430 V1500 M260 1430 V1500 M860 1430 V1500 M1060 1430 V1500 M1260 1430 V1500 M1460 1430 V1500 M1660 1430 V1500 M1860 1430 V1500 M2060 1430 V1500 M2260 1430 V1500 M2460 1430 V1500"/>
+  </g>
+  <path d="M0 1448 H2600 M0 1476 H2600" stroke="#8a5530" stroke-width="5"/>
+  <g stroke="#3b2418" stroke-width="7" stroke-linejoin="round">
+    <rect x="160" y="1290" width="420" height="230" fill="#f1e2c4"/>
+    <path d="M130 1300 L370 1170 L610 1300 Z" fill="#9aa3ad"/>
+    <rect x="320" y="1390" width="70" height="130" fill="#7a4a26"/>
+    <rect x="200" y="1350" width="80" height="70" fill="#9fd3f0"/><rect x="440" y="1350" width="80" height="70" fill="#9fd3f0"/>
+    <path d="M140 1520 H600" stroke-width="10"/>
+  </g>
+  <path d="M170 1290 L370 1185 L570 1290" fill="none" stroke="#c3cad1" stroke-width="6"/>
+  <g stroke="#4a4a4a" stroke-width="8" fill="none">
+    <path d="M700 1520 L760 1170 L820 1520 M715 1430 H805 M730 1340 H790 M742 1250 H778"/>
+  </g>
+  <g transform="translate(760 1165)">
+    <g stroke="#4a4a4a" stroke-width="10">
+      <path d="M0 0 L0 -90 M0 0 L78 -45 M0 0 L78 45 M0 0 L0 90 M0 0 L-78 45 M0 0 L-78 -45"/>
+    </g>
+    <circle r="14" fill="#c0392b"/>
+  </g>
+  <!-- three farmers by the house -->
+  <use xlink:href="#farmer" x="300" y="1840"/>
+  <use xlink:href="#farmer" x="440" y="1860"/>
+  <use xlink:href="#farmer" x="580" y="1835"/>
+  <rect x="455" y="1690" width="54" height="40" fill="#ffffff" stroke="#3b2418" stroke-width="4" transform="rotate(-10 482 1710)"/>
+  <!-- emus raiding the wheat -->
+  <use xlink:href="#emu" transform="translate(1000 1700) scale(0.9)"/>
+  <use xlink:href="#emu" transform="translate(1180 1640) scale(0.75)"/>
+  <use xlink:href="#emu" transform="translate(1300 1820) scale(1.0)"/>
+  <use xlink:href="#emu" transform="translate(1500 1660) scale(-0.8 0.8)"/>
+  <use xlink:href="#emu" transform="translate(1620 1900) scale(1.05)"/>
+  <use xlink:href="#emu" transform="translate(1760 1700) scale(0.8)"/>
+  <use xlink:href="#emu" transform="translate(1900 1840) scale(-1 1)"/>
+  <use xlink:href="#emu" transform="translate(2020 1620) scale(0.7)"/>
+  <use xlink:href="#emu" transform="translate(1150 2050) scale(1.1)"/>
+  <use xlink:href="#emu" transform="translate(1450 2120) scale(-1.1 1.1)"/>
+  <use xlink:href="#emu" transform="translate(1820 2140) scale(1.15)"/>
+  <use xlink:href="#emu" transform="translate(2450 1680) scale(-0.75 0.75)"/>
+  <use xlink:href="#emu" transform="translate(2500 2120) scale(-1.05 1.05)"/>
+  <!-- the victorious emu on a toppled ammo crate -->
+  <use xlink:href="#crate" transform="translate(2110 2200) rotate(-6)"/>
+  <use xlink:href="#emu" transform="translate(2200 2108) scale(1.45)"/>
+  <g fill="#ffd60a" stroke="#b8860b" stroke-width="5">
+    <path d="M2318 1660 l12 26 l28 2 l-22 18 l8 28 l-26 -16 l-26 16 l8 -28 l-22 -18 l28 -2 Z"/>
+    <path d="M2060 1700 l9 20 l22 2 l-17 14 l6 22 l-20 -12 l-20 12 l6 -22 l-17 -14 l22 -2 Z"/>
+  </g>
+
+  <!-- the army arrives: truck, soldiers, two machine guns, crates of ammunition -->
+  <use xlink:href="#bush" x="140" y="2420"/><use xlink:href="#bush" x="1560" y="2440"/><use xlink:href="#bush" x="2400" y="3200"/>
+  <use xlink:href="#truck" transform="translate(140 3000)"/>
+  <use xlink:href="#soldier" x="330" y="3080"/>
+  <use xlink:href="#soldier" x="980" y="3120"/>
+  <use xlink:href="#soldier" x="1130" y="3060"/>
+  <use xlink:href="#mgun" transform="translate(1000 2830)"/>
+  <use xlink:href="#mgun" transform="translate(1300 3150) scale(1.1)"/>
+  <use xlink:href="#crate" x="150" y="3180"/><use xlink:href="#crate" x="330" y="3180"/><use xlink:href="#crate" x="510" y="3180"/>
+  <use xlink:href="#crate" x="240" y="3090"/><use xlink:href="#crate" x="420" y="3090"/><use xlink:href="#crate" x="330" y="3000"/>
+  <use xlink:href="#crate" x="690" y="3180"/><use xlink:href="#crate" x="600" y="3090"/>
+
+  <!-- the ambush at the dam: a jammed gun, emus scattering -->
+  <ellipse cx="2150" cy="2860" rx="360" ry="110" fill="url(#water)" stroke="#2b5d86" stroke-width="8"/>
+  <path d="M1900 2830 q30 -20 60 0 M2250 2900 q30 -20 60 0 M2050 2810 q24 -16 48 0" fill="none" stroke="#bfe6fa" stroke-width="7" stroke-linecap="round"/>
+  <g stroke="#4f7a2e" stroke-width="8" stroke-linecap="round">
+    <path d="M1800 2860 l-10 -70 M1820 2864 l6 -80 M1840 2862 l18 -64 M2480 2880 l-8 -60 M2500 2884 l10 -70"/>
+  </g>
+  <use xlink:href="#mgun" transform="translate(1750 3080) scale(1.15)"/>
+  <g fill="#9a9a9a" opacity="0.9">
+    <circle cx="1960" cy="2930" r="40"/><circle cx="2000" cy="2890" r="34"/><circle cx="1940" cy="2880" r="30"/><circle cx="2030" cy="2850" r="26"/>
+  </g>
+  <path d="M1900 2950 q12 -30 24 0 q12 -30 24 0 q12 -30 24 0 q12 -30 24 0" fill="none" stroke="#c9c9c9" stroke-width="7" stroke-linecap="round"/>
+  <g fill="#ffd60a"><path d="M1920 2990 l14 -40 l10 30 l16 -36 l6 40 Z"/></g>
+  <use xlink:href="#emurun" transform="translate(2320 3150) scale(0.85)"/>
+  <use xlink:href="#emurun" transform="translate(2460 3050) scale(0.75)"/>
+  <use xlink:href="#emurun" transform="translate(2200 2700) scale(0.7)"/>
+
+  <!-- the open plain: emus split into small groups and run -->
+  <use xlink:href="#dust" x="300" y="3620"/><use xlink:href="#emurun" transform="translate(420 3640)"/>
+  <use xlink:href="#emurun" transform="translate(560 3580) scale(0.85)"/><use xlink:href="#emurun" transform="translate(520 3720) scale(0.95)"/>
+  <use xlink:href="#dust" x="1120" y="3460"/><use xlink:href="#emurun" transform="translate(1260 3480) scale(-0.9 0.9)"/>
+  <use xlink:href="#emurun" transform="translate(1380 3430) scale(-0.8 0.8)"/><use xlink:href="#emurun" transform="translate(1340 3560) scale(-1 1)"/>
+  <use xlink:href="#dust" x="1800" y="3740"/><use xlink:href="#emurun" transform="translate(1930 3760)"/>
+  <use xlink:href="#emurun" transform="translate(2080 3700) scale(0.9)"/><use xlink:href="#emurun" transform="translate(2040 3840) scale(1.05)"/>
+  <use xlink:href="#emurun" transform="translate(900 3900) scale(-0.85 0.85)"/>
+
+  <!-- the chase: a gun on a truck that can't keep up -->
+  <path d="M0 4330 Q 120 4300 240 4330 Q 360 4360 480 4330 Q 600 4300 720 4330 Q 840 4360 960 4330 Q 1080 4300 1200 4330 L1200 5300 L0 5300 Z" fill="#b8673a" opacity="0.6"/>
+  <use xlink:href="#bush" x="1700" y="4800"/><use xlink:href="#bush" x="600" y="5000"/><use xlink:href="#bush" x="2300" y="5150"/>
+  <g opacity="0.35" fill="#8a4524"><ellipse cx="1300" cy="4900" rx="160" ry="18"/><ellipse cx="400" cy="5200" rx="140" ry="16"/></g>
+  <use xlink:href="#dust" x="60" y="4250"/><use xlink:href="#dust" x="160" y="4300"/>
+  <g transform="translate(140 4330) rotate(-4)">
+    <use xlink:href="#truck"/>
+    <use xlink:href="#mgun" transform="translate(150 -150) scale(0.8)"/>
+    <use xlink:href="#soldier" transform="translate(110 -150) scale(0.75)"/>
+    <path d="M30 -200 V-420" stroke="#5a4632" stroke-width="10"/>
+    <path d="M30 -420 Q90 -440 140 -410 Q110 -380 150 -350 Q90 -330 30 -350 Z" fill="#ffffff" stroke="#9a9a9a" stroke-width="5"/>
+  </g>
+  <use xlink:href="#emurun" transform="translate(1500 4300) scale(1.1)"/>
+  <use xlink:href="#emurun" transform="translate(1800 4240) scale(0.95)"/>
+  <use xlink:href="#emurun" transform="translate(2150 4330) scale(1.15)"/>
+  <use xlink:href="#emurun" transform="translate(2400 4220) scale(0.85)"/>
+  <use xlink:href="#dust" x="1380" y="4300"/><use xlink:href="#dust" x="2030" y="4330"/>
+  <path d="M1000 4180 H1240 M1020 4220 H1300 M1000 4260 H1220" stroke="#ffffff" stroke-width="10" stroke-linecap="round" opacity="0.7"/>
+</svg>

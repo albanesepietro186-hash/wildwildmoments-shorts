@@ -20,13 +20,14 @@ from advent_calendar import AdventCalendar  # noqa: E402
 from bottle_stack import BottleStack  # noqa: E402
 from bouncy_apple import BouncyApple  # noqa: E402
 from copy_the_monkey import CopyTheMonkey  # noqa: E402
+from history_facts import HistoryFacts  # noqa: E402
 from pick_a_door import PickADoor  # noqa: E402
 from reveal_explore import RevealExplore  # noqa: E402
 from tree_too_big import TreeTooBig  # noqa: E402
 
 TEMPLATES = {"pick_a_door": PickADoor, "advent_calendar": AdventCalendar, "copy_the_monkey": CopyTheMonkey,
              "bottle_stack": BottleStack, "bouncy_apple": BouncyApple, "tree_too_big": TreeTooBig,
-             "reveal_explore": RevealExplore}
+             "reveal_explore": RevealExplore, "history_facts": HistoryFacts}
 
 
 def main():

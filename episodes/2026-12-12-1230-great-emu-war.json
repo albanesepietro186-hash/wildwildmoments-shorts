@@ -1,0 +1,45 @@
+{
+  "template": "history_facts",
+  "slug": "2026-12-12-1230-great-emu-war",
+  "trend": "Preview of the narrated history format: the Great Emu War (Western Australia, Nov-Dec 1932), one of the top picks in history-Shorts idea guides ('The Great Emu War, Australia lost to birds'); bizarre-detail-first hook + plot-twist ending",
+  "seed": 32,
+  "svg": "2026-12-12-1230-great-emu-war.svg",
+  "voice": {"speaker": 296, "speed": 0.97},
+  "particles": "none",
+  "stamp_emoji": "📍",
+  "hook": {"line1": "AUSTRALIA WENT", "line2": "TO WAR WITH *EMUS*", "view": [1300, 2500, 1.7],
+           "say": "In 1932, Australia went to war... against *birds*."},
+  "beats": [
+    {"say": "About *20,000 emus* were raiding wheat farms in Western Australia.", "view": [1650, 1850, 2.6],
+     "stamp": "WESTERN AUSTRALIA · 1932", "big": "*20,000* EMUS"},
+    {"say": "The farmers, many of them *ex-soldiers*, asked the government for help.", "view": [440, 1700, 3.2],
+     "big": "THEY ASKED FOR *HELP*"},
+    {"say": "So the army sent soldiers with *two machine guns*... and *10,000* rounds of ammunition.",
+     "view": [700, 2900, 2.6], "stamp": "NOVEMBER 1932", "big": "*10,000* ROUNDS"},
+    {"say": "But the emus split up and ran. They were almost *impossible to hit*.", "view": [1250, 3650, 2.2],
+     "big": "THEY *SCATTERED*"},
+    {"say": "During an ambush at a dam, one of the guns *jammed*.", "view": [2050, 2900, 2.9],
+     "big": "THE GUN *JAMMED*"},
+    {"say": "They mounted a gun on a truck... but the truck couldn't *keep up* with the birds.",
+     "view": [1150, 4150, 1.7], "big": "TOO *FAST*"},
+    {"say": "Within a week, the soldiers were pulled out. They came back days later... and by December, they gave up for good.",
+     "view": [520, 4200, 3.0], "stamp": "DECEMBER 1932", "big": "*RETREAT!*"}
+  ],
+  "twist": {"say": "The emu population barely changed. Australia lost a war... to *birds*.", "view": [2150, 1900, 3.0],
+            "label": "THE RESULT?", "reveal": "THE EMUS *WON*"},
+  "outro": {"say": "Team soldiers, or team emus? Comment below!", "question": "TEAM SOLDIERS OR TEAM *EMUS?*",
+            "picks": [["🪖", "SOLDIERS"], ["🐦", "EMUS"]],
+            "cta": "COMMENT BELOW ", "cta_emoji": "👇",
+            "follow": "FOLLOW FOR MORE WILD MOMENTS ", "follow_emoji": "🌪"},
+  "glows": [{"at": [2100, 650], "r": 120, "color": "#ffe27a", "twinkle": false}],
+  "sources": [
+    "https://en.wikipedia.org/wiki/Emu_War",
+    "https://www.australiangeographic.com.au/?p=23036",
+    "https://www.nationalgeographic.com/history/article/australian-emu-war-history"
+  ],
+  "youtube": {
+    "title": "Australia Lost a War to EMUS 😳 #shorts #history #emuwar #historyfacts #didyouknow #weirdhistory",
+    "description": "In 1932, Australia sent soldiers with machine guns to fight emus… 🐦\nThe emus scattered, a gun jammed, the truck couldn't keep up… and the birds won 😳\n\nTeam soldiers or team emus? Comment below 👇\nFollow @thewildwildmoments for more wild moments 🌪️\n\n#shorts #history #emuwar #greatemuwar #historyfacts #weirdhistory #didyouknow #australia #1930s #animals #funnyhistory #viral #trending #animation #wildwildmoments",
+    "tags": ["emu war", "great emu war", "history facts", "weird history", "australia history", "bizarre history", "did you know", "history shorts", "funny history", "wild moments"]
+  }
+}
