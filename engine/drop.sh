@@ -22,7 +22,7 @@ mkdir -p videos
 cp "$MP4" "videos/$NAME"
 git add videos
 git commit -qm "drop: $NAME"
-git -c push.negotiate=true push -q -u origin drop 2>&1 | grep -v -e "negotiat" -e "^remote:" || true
+git -c push.negotiate=true push -q -u origin drop 2>&1 | grep -v -e "negotiat" -e "^remote:" >&2 || true
 git ls-remote --exit-code origin refs/heads/drop >/dev/null
 URL="https://raw.githubusercontent.com/albanesepietro186-hash/wildwildmoments-shorts/drop/videos/$NAME"
 echo "$URL"
