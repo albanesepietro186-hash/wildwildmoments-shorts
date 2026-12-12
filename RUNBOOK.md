@@ -6,8 +6,10 @@ workspace; this repo is the hand-off point between that workspace and Zapier.
 ## 1. Set up
 - Attach this repo with push access (`add_repo` albanesepietro186-hash / wildwildmoments-shorts) and
   clone it with `git clone --depth 1` into `/home/claude/wildwildmoments-shorts`.
-- `pip install --break-system-packages cairocffi` if `import cairocffi` fails. ffmpeg, numpy, scipy
-  and Pillow are already in the workspace. Fonts live in `assets/fonts` (all SIL OFL).
+- `pip install --break-system-packages cairocffi` if `import cairocffi` fails. ffmpeg, numpy, scipy,
+  Pillow and `rsvg-convert` (renders the reveal_explore SVGs) are already in the workspace; if `rsvg-convert`
+  is ever missing, `pip install --break-system-packages cairosvg` and the template uses that instead.
+  Fonts live in `assets/fonts` (all SIL OFL).
 
 ## 2. Research the trend
 - 4–8 web searches for what is trending on YouTube Shorts in the last few days: formats,
@@ -15,6 +17,13 @@ workspace; this repo is the hand-off point between that workspace and Zapier.
 - Read `episodes/log.md` and do not repeat a theme used in the last 48 hours.
 
 ## 3. Pick a concept
+**Every Short is a reveal-and-explore Short (the user's choice, Dec 12 2026)**, informational like the
+channel's first two Shorts, "A Secret Base in the JUNGLE?!" and "A Zebra WARSHIP?!": one unbelievable thing
+tied to the trend is revealed, then explored part by part with on-screen labels saying what you're looking at,
+building to a twist. No game rounds and no cartoon characters. Use the `reveal_explore` template below; the
+older templates (pick_a_door, advent_calendar, copy_the_monkey, bottle_stack, bouncy_apple, tree_too_big)
+stay in the engine but are not used for new Shorts.
+
 It must fit the channel: "the wildest, craziest, most unbelievable moments, plot twists, fails,
 unexpected reactions", and it must be made only from original animation:
 - Never use real people or celebrities, brands or logos, characters or footage from games, films or
@@ -24,7 +33,38 @@ unexpected reactions", and it must be made only from original animation:
   YouTube's "altered or synthetic content" answer of **No** truthful.
 
 ## 4. Write the episode spec
-`episodes/<YYYY-MM-DD-HHMM>-<slug>.json`, copying the shape of an existing episode.
+`episodes/<YYYY-MM-DD-HHMM>-<slug>.json` (plus `<same name>.svg` for reveal_explore), copying the shape of an
+existing episode.
+
+`reveal_explore` rules (see `episodes/2026-12-12-1205-gingerbread-mansion-snow-globe.json` and `.svg`, a
+preview made for the user that was not posted):
+- The subject is an original flat-vector SVG you draw for the episode: `viewBox="0 0 W H"` starting at 0 0,
+  portrait, about 2600 x 4600 units. Bold flat shapes, gradients and outlines like the example; clearly a
+  cartoon illustration, never photo-like. No text and no emoji glyphs inside the SVG (the template draws all
+  labels; rsvg can't draw colour emoji), no external images or fonts, no real places, brands or characters.
+- Compose it in two layers: the subject itself in the middle (everything the stops look at), and around it the
+  bigger picture that is the twist (the snow globe on a windowsill, the toy ship in a bathtub, the base inside a
+  giant's terrarium...). Only the full zoom-out may show the twist layer, so every other view must stay inside
+  the subject's area: check the stills for edges of the twist layer.
+- Views are `[x, y, zoom]` in SVG units; zoom 1 fits the whole width on screen, zoom ~3.6 is 1 pixel per unit
+  for a 2600-wide picture (allowed 0.7-4.5). `start` (behind the clouds, the hook), `overview` (the whole subject
+  after the reveal, about zoom 2.5), one per stop, and `twist.view` (usually `[W/2, H/2, 1.0]`).
+- `stops`: 5-8 parts, explored in order, about 35/n seconds each. Each has `at` (the point to circle), `zoom`,
+  `label` (what it is, 2-4 words, e.g. "THE HOT COCOA POOL"), `info` (one short line, about 40 characters max,
+  e.g. "WITH FLOATING MARSHMALLOWS"; anything stated as a fact must be true) and an optional `emoji` badge.
+  The camera puts the stop's point at screen y 790, so the view is centred about 150/scale units above it.
+- `reveal`: `cover` ("clouds" or "leaves"), `before` (while it opens) and `after` (when it is revealed).
+  `particles`: snow, leaves, bubbles, fireflies, embers or none. `glows`: pulsing lights at points of the
+  picture (`at`, `r`, `color`, optional `twinkle: false`) for windows, lamps, stars, magic...
+- `twist`: `view`, `wait` (the beat before the pull-back), `plot`, `reveal`, `sub` + `sub_emoji`.
+  `outro`: `question`, 2-4 `picks` as `[emoji, text]` (YES / NO works, like the first Shorts), `cta`, `follow`.
+- Hook like the first Shorts: `line1`/`line2` such as "A GINGERBREAD" / "*MANSION?!*". Title example:
+  `A Secret Base in the JUNGLE?! 🌴😳 #shorts #secretbase #jungle #hiddenbase #rainforest #mystery`.
+- Stills: just `--stills` with no times renders the template's own check frames (hook, reveal, every stop after
+  it lands, the twist and the outro).
+
+The rules below are for the older templates.
+
 `pick_a_door` rules:
 - 3 rounds x 3 doors. Rounds 1 and 2 have exactly one `"safe": true` door; vary its position.
   The final round has no safe door (the plot twist is that the floor was the trap door).
@@ -114,7 +154,7 @@ commit it with the episode.
 
 ## 5. Render and check
 ```
-python3 engine/make_short.py episodes/<file>.json /home/claude/out/stills --stills 1.9 5.6 9.4 14.2 41.6 46.4 51.8 57.0
+python3 engine/make_short.py episodes/<file>.json /home/claude/out/stills --stills
 python3 engine/make_short.py episodes/<file>.json /home/claude/out/<slug>.mp4
 ffprobe -v error -show_entries format=duration:stream=codec_name,width,height -of compact /home/claude/out/<slug>.mp4
 ```

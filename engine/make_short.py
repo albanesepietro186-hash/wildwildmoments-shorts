@@ -2,6 +2,7 @@
 
   python3 engine/make_short.py episodes/<slug>.json out/<slug>.mp4
   python3 engine/make_short.py episodes/<slug>.json out/stills --stills 0.7 9.5 14
+  python3 engine/make_short.py episodes/<slug>.json out/stills --stills      (reveal_explore: its check frames)
 
 Output: 720x1280, 30 fps, H.264 + AAC, exactly 60 s.
 """
@@ -20,10 +21,12 @@ from bottle_stack import BottleStack  # noqa: E402
 from bouncy_apple import BouncyApple  # noqa: E402
 from copy_the_monkey import CopyTheMonkey  # noqa: E402
 from pick_a_door import PickADoor  # noqa: E402
+from reveal_explore import RevealExplore  # noqa: E402
 from tree_too_big import TreeTooBig  # noqa: E402
 
 TEMPLATES = {"pick_a_door": PickADoor, "advent_calendar": AdventCalendar, "copy_the_monkey": CopyTheMonkey,
-             "bottle_stack": BottleStack, "bouncy_apple": BouncyApple, "tree_too_big": TreeTooBig}
+             "bottle_stack": BottleStack, "bouncy_apple": BouncyApple, "tree_too_big": TreeTooBig,
+             "reveal_explore": RevealExplore}
 
 
 def main():
@@ -35,8 +38,11 @@ def main():
     a = ap.parse_args()
     with open(a.spec, encoding="utf-8") as f:
         spec = json.load(f)
+    spec["_dir"] = os.path.dirname(os.path.abspath(a.spec))   # templates that load files next to the spec
     tpl = TEMPLATES[spec["template"]](spec)
     if a.stills is not None:
+        if not a.stills and hasattr(tpl, "still_times"):   # bare --stills: the template's own check frames
+            a.stills = tpl.still_times()
         os.makedirs(a.out, exist_ok=True)
         for t in a.stills:
             p = os.path.join(a.out, f"still_{t:05.2f}.png")
