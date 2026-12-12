@@ -84,6 +84,20 @@ commit it with the episode.
 - The trend's song is licensed: never use it. All music and sounds here are synthesized.
 - Stills: `--stills 1.9 4.3 9.4 13.9 18.0 24.2 31.3 34.0 35.3 37.6 41.1 42.6 43.0 47.0 49.6 55.5`.
 
+`bouncy_apple` rules (bouncy-apple / apple-fork trend at a lunch counter, see `episodes/2026-12-12-0718-bouncy-apple-bounces-too-high.json`):
+- 3 `players` and 6–10 `turns` (8 fit well), played in order. Each turn is `{player, forks, height, shout}`: the player
+  slams a fork apple on the counter and it bounces `height` feet (0.5–6.5); `"record": true` makes the height tag gold.
+  Players 0 and 1 throw with their right hand, player 2 with the left. Use 3–24 forks; escalate the count.
+- Optional `event`: `splat` (needs `"forks": 0`; `intro` shows before the slam, then `label` and `result`), `snap` (the forks
+  break), `multi` (keeps bouncing higher and escapes off-screen; `height` is the first hop) or `ceiling` (it sticks in the
+  ceiling and stays there for the rest of the video). Spread the events out and vary who fails. The template asserts if
+  the turns don't fit the 3–35 s window.
+- `final` is played by the middle player (`"player": 1`): the apple with every fork goes through the roof into space,
+  hangs there and falls back as a fireball (`intro`, `go`, `launch`, `space`, `wait`, `uhoh`, `incoming`, `crash`).
+  `twist`: it came back as a baked pie. `outro.picks` as `[emoji, text]`.
+- The trend's audio is someone else's: never use it. All music and sounds here are synthesized.
+- Stills: `--stills 1.9 4.2 11.1 17.6 20.9 24.0 28.3 32.6 36.4 37.7 39.6 42.6 44.3 48.0 55.5`.
+
 ## 5. Render and check
 ```
 python3 engine/make_short.py episodes/<file>.json /home/claude/out/stills --stills 1.9 5.6 9.4 14.2 41.6 46.4 51.8 57.0

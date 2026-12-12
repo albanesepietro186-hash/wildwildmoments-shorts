@@ -1,0 +1,35 @@
+{
+  "template": "bouncy_apple",
+  "slug": "2026-12-12-0718-bouncy-apple-bounces-too-high",
+  "trend": "Bouncy Apple / Apple Fork trend: plastic forks stuck into an apple as springy legs, then slam it on the lunch table and it bounces (TikTok tutorial Nov 17, 2026; on Instagram from Dec 3; Trendhaus first spotted Dec 6, #bouncyapple ~2.8M views; a school paper reported cafeteria fork limits on Dec 9). Done as escalating turns with more and more forks + fails + wait-for-the-twist ending (new bouncy_apple template); no trend audio used",
+  "seed": 9,
+  "hook": {"line1": "HOW HIGH CAN AN", "line2": "*APPLE* BOUNCE?", "pill": "WAIT FOR THE LAST BOUNCE ", "pill_emoji": "👀"},
+  "players": [
+    {"name": "RED", "color": "#ef4444"},
+    {"name": "BLUE", "color": "#3b82f6"},
+    {"name": "GREEN", "color": "#22c55e"}
+  ],
+  "turns": [
+    {"player": 0, "forks": 3, "height": 1.5, "shout": "BOING!"},
+    {"player": 2, "forks": 4, "height": 2.5, "shout": "HIGHER!"},
+    {"player": 1, "forks": 0, "event": "splat", "intro": "NO FORKS?!", "label": "SPLAT!", "result": "APPLESAUCE..."},
+    {"player": 0, "forks": 6, "event": "multi", "height": 2.0, "label": "IT WON'T STOP?!", "result": "IT ESCAPED!"},
+    {"player": 2, "forks": 8, "height": 4, "shout": "NEW RECORD!", "record": true},
+    {"player": 1, "forks": 10, "event": "snap", "label": "SNAP!", "result": "THE FORKS GAVE UP"},
+    {"player": 0, "forks": 12, "height": 6, "shout": "SIX FEET?!", "record": true},
+    {"player": 2, "forks": 16, "event": "ceiling", "label": "THE CEILING?!", "result": "IT'S STUCK UP THERE"}
+  ],
+  "final": {"player": 1, "pill": "FINAL BOUNCE", "intro": "EVERY FORK IN THE ROOM", "go": "SEND IT!!!",
+            "launch": "IT'S STILL GOING?!", "space": "IS THAT... *SPACE?!*", "wait": "WAIT...",
+            "uhoh": "IT'S COMING BACK!!!", "incoming": "INCOMING!!!", "crash": "BOOOOM!!!"},
+  "twist": {"plot": "PLOT TWIST:", "reveal": "IT CAME BACK *BAKED*", "sub": "FRESH FROM SPACE ", "sub_emoji": "🥧"},
+  "outro": {"question": "WOULD YOU *EAT* IT?",
+            "picks": [["😋", "YES"], ["🤢", "NO WAY"], ["🍨", "+ ICE CREAM"], ["🚀", "SEND IT BACK"]],
+            "cta": "COMMENT YOUR ANSWER ", "cta_emoji": "👇",
+            "follow": "FOLLOW FOR MORE WILD MOMENTS ", "follow_emoji": "🌪"},
+  "youtube": {
+    "title": "Bouncy Apple Bounces Too HIGH 😱 #shorts #bouncyapple #applefork #challenge #plottwist #funny #fail",
+    "description": "3 forks, 6 forks, 12 forks… how high can a bouncy apple go? 🍎\nSplats, snaps, one stuck in the ceiling… and the last bounce goes WAY too far 🚀\n\nWould you eat it? Comment your answer 👇\nFollow @thewildwildmoments for more wild moments 🌪️\n\n#shorts #bouncyapple #bouncyapplechallenge #applefork #applechallenge #challenge #plottwist #waitforit #space #cartoon #viral #trending #funny #animation #wildwildmoments",
+    "tags": ["bouncy apple", "bouncy apple challenge", "apple fork trend", "apple fork challenge", "bouncy apple trend", "plot twist", "wait for it", "funny cartoon", "animated challenge", "wild moments"]
+  }
+}
