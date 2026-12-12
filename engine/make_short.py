@@ -20,9 +20,10 @@ from bottle_stack import BottleStack  # noqa: E402
 from bouncy_apple import BouncyApple  # noqa: E402
 from copy_the_monkey import CopyTheMonkey  # noqa: E402
 from pick_a_door import PickADoor  # noqa: E402
+from tree_too_big import TreeTooBig  # noqa: E402
 
 TEMPLATES = {"pick_a_door": PickADoor, "advent_calendar": AdventCalendar, "copy_the_monkey": CopyTheMonkey,
-             "bottle_stack": BottleStack, "bouncy_apple": BouncyApple}
+             "bottle_stack": BottleStack, "bouncy_apple": BouncyApple, "tree_too_big": TreeTooBig}
 
 
 def main():

@@ -1,0 +1,37 @@
+{
+  "template": "tree_too_big",
+  "slug": "2026-12-12-1043-christmas-tree-too-big",
+  "trend": "Christmas-tree fail / 'it looked small at the tree farm': #christmastree was the fastest-growing TikTok hashtag this week (TrendRole, Dec 10: +2,578%), and a real-tree fail captioned 'I swear it didn't look like this in the WILD' (#christmastree #christmastreedecorating #realchristmastree) was at 10.7M views on trenmo's Dec 12 viral list. Done as an escalating fail story (door, ceiling, trim, hole, roof) + wait-for-the-twist ending (new tree_too_big template); no trend audio used",
+  "seed": 12,
+  "hook": {"line1": "IT LOOKED *SMALL*", "line2": "AT THE TREE FARM...", "pill": "WAIT FOR THE END ", "pill_emoji": "👀"},
+  "family": [
+    {"name": "DAD", "color": "#ef4444"},
+    {"name": "MOM", "color": "#3b82f6"},
+    {"name": "KID", "color": "#22c55e"}
+  ],
+  "tag": "TREE",
+  "steps": {
+    "door": {"pill": "STEP 1", "plan": "JUST PULL IT IN", "pop": "POP!", "result": "IT'S IN!",
+             "after": "...WHY IS IT SO *BIG?*"},
+    "stand": {"pill": "STEP 2", "plan": "NOW STAND IT UP", "bonk": "BONK!", "result": "TOO TALL!",
+              "after": "OK... NOW WHAT?", "ceiling": "CEILING"},
+    "trim": {"pill": "STEP 3", "who": 0, "plan": "JUST TRIM THE TOP", "snip": "SNIP!", "result": "PERFECT FIT!",
+             "after": "WAIT... IT GREW *BACK?!*"},
+    "hole": {"pill": "STEP 4", "who": 1, "plan": "FINE. CUT A *HOLE*", "crack": "CRACK!", "result": "SORRY GRANDPA!",
+             "after": "IT'S STILL GROWING?!"},
+    "roof": {"pill": "STEP 5", "plan": "MAYBE IT STOPS NOW?", "result": "THROUGH THE *ROOF?!*",
+             "after": "...IT'S *FINE*"}
+  },
+  "final": {"pill": "FINAL STEP", "who": 0, "plan": "JUST ADD THE *STAR*", "done": "PERFECT!", "wait": "WAIT...",
+            "uhoh": "UH OH...", "grow": "IT'S STILL *GROWING!!!*"},
+  "twist": {"plot": "PLOT TWIST:", "reveal": "IT WAS A *BABY* TREE", "sub": "WE LIVE UP HERE NOW ", "sub_emoji": "🏠"},
+  "outro": {"question": "WOULD YOU *LIVE* UP THERE?",
+            "picks": [["😍", "YES!"], ["😱", "NO WAY"], ["🪓", "CHOP IT"], ["🎄", "BEST TREE"]],
+            "cta": "COMMENT YOUR ANSWER ", "cta_emoji": "👇",
+            "follow": "FOLLOW FOR MORE WILD MOMENTS ", "follow_emoji": "🌪"},
+  "youtube": {
+    "title": "The Christmas Tree Was Too BIG 😱 #shorts #christmastree #christmas #plottwist #funny #fail #viral",
+    "description": "It looked SO small at the tree farm… 🎄\nIt hit the ceiling, grew back, went through the roof… and it STILL wasn't done 😱\n\nWould you live up there? Comment your answer 👇\nFollow @thewildwildmoments for more wild moments 🌪️\n\n#shorts #christmastree #christmastreedecorating #realchristmastree #christmas #christmasfail #plottwist #waitforit #cartoon #fail #viral #trending #funny #animation #wildwildmoments",
+    "tags": ["christmas tree too big", "christmas tree fail", "christmas tree plot twist", "real christmas tree", "christmas tree decorating", "wait for it", "plot twist", "funny cartoon", "christmas animation", "wild moments"]
+  }
+}

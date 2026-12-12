@@ -98,6 +98,20 @@ commit it with the episode.
 - The trend's audio is someone else's: never use it. All music and sounds here are synthesized.
 - Stills: `--stills 1.9 4.2 11.1 17.6 20.9 24.0 28.3 32.6 36.4 37.7 39.6 42.6 44.3 48.0 55.5`.
 
+`tree_too_big` rules (real-Christmas-tree fail, "it looked small at the tree farm", see `episodes/2026-12-12-1043-christmas-tree-too-big.json`):
+- A fixed story in a cut-away two-storey house at night, then a final. `steps.door`: the tree is pulled in through the
+  door (`plan`, `pop`, `result`, `after`); `steps.stand`: it bends under the ceiling (`plan`, `bonk`, `result`, `after`,
+  `ceiling`); `steps.trim`: `who` snips the bent top off and it grows back (`plan`, `snip`, `result`, `after`);
+  `steps.hole`: `who` saws a hole in the ceiling and the tree pops up beside the person asleep upstairs (`plan`, `crack`,
+  `result`, `after`); `steps.roof`: it goes through the roof (`plan`, `result`, `after`). Every step has a `pill`.
+- `final`: `who` climbs a ladder onto the roof and tosses the star on top (`plan`, `done`), then the tree keeps growing and
+  lifts the whole house into the sky (`wait`, `uhoh`, `grow`). `twist`: `plot`, `reveal`, `sub` + `sub_emoji` over a giant
+  lit-up tree with the house in its branches. `outro.picks` as `[emoji, text]`.
+- `family`: exactly 3 `{name, color}`; every `who` is a family index (0-2). The height tags (`tag` word, default TREE)
+  are computed from the drawing, so they always match what is on screen.
+- Keep texts short (a label wraps past ~630 px of Anton 82) and put punctuation inside `*...*` highlights.
+- Stills: `--stills 1.9 6.3 11.4 13.0 16.8 18.4 20.6 23.9 26.4 28.2 31.6 37.2 39.6 41.0 45.0 48.0 51.5 53.5 59.97`.
+
 ## 5. Render and check
 ```
 python3 engine/make_short.py episodes/<file>.json /home/claude/out/stills --stills 1.9 5.6 9.4 14.2 41.6 46.4 51.8 57.0
