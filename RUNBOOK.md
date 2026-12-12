@@ -47,6 +47,14 @@ wait-for-the-twist story): add `engine/<template>.py` following `pick_a_door.py`
 canvas, 60 s, fonts and `audio.py` helpers), register it in `TEMPLATES` in `make_short.py`, and
 commit it with the episode.
 
+`advent_calendar` rules (escalating countdown, see `episodes/2026-12-11-2230-advent-calendar-gets-wilder.json`):
+- `days`: exactly 23 entries `{emoji, label, kind}`, opened in order and speeding up; `kind` is
+  `nice`, `odd` or `chaos` and sets colours, sounds and the chaos meter. Start nice, then escalate.
+  Labels: 1–3 words, short ones for days 16–23 (they show for about a second).
+- Door 24 is the finale: it holds another calendar and the camera zooms into it (`finale` texts).
+  `seed` shuffles where the numbers sit. `outro.picks`: 4 day numbers shown as comment options.
+- Stills: `--stills 1.9 4.2 26.6 35.5 45.5 46.8 47.9 50.6 57.5 59.97`.
+
 ## 5. Render and check
 ```
 python3 engine/make_short.py episodes/<file>.json /home/claude/out/stills --stills 1.9 5.6 9.4 14.2 41.6 46.4 51.8 57.0

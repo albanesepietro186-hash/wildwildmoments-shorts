@@ -15,9 +15,10 @@ import time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import core as C  # noqa: E402
+from advent_calendar import AdventCalendar  # noqa: E402
 from pick_a_door import PickADoor  # noqa: E402
 
-TEMPLATES = {"pick_a_door": PickADoor}
+TEMPLATES = {"pick_a_door": PickADoor, "advent_calendar": AdventCalendar}
 
 
 def main():

@@ -1,0 +1,42 @@
+{
+  "template": "advent_calendar",
+  "slug": "2026-12-11-2230-advent-calendar-gets-wilder",
+  "trend": "Advent-calendar craze: 'Day 1 of 24' door-opening / unboxing videos (#adventcalendar rising on TikTok in early Dec 2026; Axios, Dec 6: 'Advent calendar craze takes over social media') + escalation / wait-for-the-twist format",
+  "seed": 24,
+  "hook": {"line1": "THIS ADVENT CALENDAR", "line2": "GETS *WILDER* EVERY DAY", "pill": "WAIT FOR DAY 24 ", "pill_emoji": "👀"},
+  "days": [
+    {"emoji": "🍫", "label": "CHOCOLATE", "kind": "nice"},
+    {"emoji": "🍫", "label": "MORE CHOCOLATE", "kind": "nice"},
+    {"emoji": "🍪", "label": "A COOKIE", "kind": "nice"},
+    {"emoji": "🧦", "label": "ONE SOCK?", "kind": "odd"},
+    {"emoji": "🦀", "label": "A LIVE CRAB?!", "kind": "odd"},
+    {"emoji": "🧾", "label": "YOUR TAX BILL", "kind": "odd"},
+    {"emoji": "🦆", "label": "JUST A DUCK", "kind": "odd"},
+    {"emoji": "🦝", "label": "A RACCOON", "kind": "chaos"},
+    {"emoji": "🐙", "label": "AN OCTOPUS", "kind": "chaos"},
+    {"emoji": "🪨", "label": "A ROCK. WHY?", "kind": "odd"},
+    {"emoji": "🦌", "label": "A WHOLE REINDEER", "kind": "chaos"},
+    {"emoji": "⛄", "label": "A SNOWMAN (ALIVE)", "kind": "chaos"},
+    {"emoji": "🐸", "label": "100 FROGS", "kind": "chaos"},
+    {"emoji": "🥚", "label": "AN EGG...", "kind": "odd"},
+    {"emoji": "🦖", "label": "IT HATCHED", "kind": "chaos"},
+    {"emoji": "🌪", "label": "A TORNADO", "kind": "chaos"},
+    {"emoji": "🐋", "label": "A WHOLE WHALE", "kind": "chaos"},
+    {"emoji": "⚡", "label": "LIGHTNING", "kind": "chaos"},
+    {"emoji": "🛸", "label": "A UFO", "kind": "chaos"},
+    {"emoji": "👽", "label": "THEY WANT COOKIES", "kind": "chaos"},
+    {"emoji": "☄", "label": "A METEOR", "kind": "chaos"},
+    {"emoji": "🌀", "label": "A PORTAL", "kind": "chaos"},
+    {"emoji": "🕳", "label": "A BLACK HOLE", "kind": "chaos"}
+  ],
+  "finale": {"build": "THE FINAL DOOR...", "reveal": "ANOTHER ADVENT CALENDAR?!", "plot": "PLOT TWIST:",
+             "twist": "IT STARTS OVER", "emoji": "😭"},
+  "outro": {"question": "WHICH DAY WOULD YOU *NEVER* OPEN?", "picks": [5, 6, 13, 23],
+            "cta": "COMMENT THE NUMBER ", "cta_emoji": "👇",
+            "follow": "FOLLOW FOR MORE WILD MOMENTS ", "follow_emoji": "🌪"},
+  "youtube": {
+    "title": "This Advent Calendar Gets Wilder Every Day 😱 #shorts #adventcalendar",
+    "description": "Day 1: chocolate. Day 5: a live crab. Day 24… nobody saw that coming 😱\nEvery door of this advent calendar is wilder than the last 🎄\n\nWhich day would you NEVER open? Comment the number 👇\nFollow @thewildwildmoments for more wild moments 🌪️\n\n#shorts #adventcalendar #advent #christmas #christmascountdown #december #plottwist #waitforit #cartoon #chaos #viral #trending #funny #animation #wildwildmoments",
+    "tags": ["advent calendar", "advent calendar plot twist", "christmas countdown", "wait for it", "plot twist", "christmas animation", "funny cartoon", "wild moments"]
+  }
+}
