@@ -1,0 +1,76 @@
+# Runbook: make and post one WildWildMoments Short
+
+Each scheduled run (every 3 hours) follows these steps. The run happens in Claude's cloud
+workspace; this repo is the hand-off point between that workspace and Zapier.
+
+## 1. Set up
+- Attach this repo with push access (`add_repo` albanesepietro186-hash / wildwildmoments-shorts) and
+  clone it with `git clone --depth 1` into `/home/claude/wildwildmoments-shorts`.
+- `pip install --break-system-packages cairocffi` if `import cairocffi` fails. ffmpeg, numpy, scipy
+  and Pillow are already in the workspace. Fonts live in `assets/fonts` (all SIL OFL).
+
+## 2. Research the trend
+- 4–8 web searches for what is trending on YouTube Shorts in the last few days: formats,
+  challenges, memes, seasonal moments (sites such as shortstrends.com, blog roundups, news).
+- Read `episodes/log.md` and do not repeat a theme used in the last 48 hours.
+
+## 3. Pick a concept
+It must fit the channel: "the wildest, craziest, most unbelievable moments, plot twists, fails,
+unexpected reactions", and it must be made only from original animation:
+- Never use real people or celebrities, brands or logos, characters or footage from games, films or
+  shows, song lyrics or copyrighted music, real news events, gore, sexual content, or anything
+  aimed at young children.
+- Keep it clearly animated: no realistic AI footage and no synthetic human voice. That is what keeps
+  YouTube's "altered or synthetic content" answer of **No** truthful.
+
+## 4. Write the episode spec
+`episodes/<YYYY-MM-DD-HHMM>-<slug>.json`, copying the shape of an existing episode.
+`pick_a_door` rules:
+- 3 rounds x 3 doors. Rounds 1 and 2 have exactly one `"safe": true` door; vary its position.
+  The final round has no safe door (the plot twist is that the floor was the trap door).
+- Theme the doors on the trend you found (holiday trend -> holiday doors, etc.). Labels are
+  1–3 words. Every emoji must exist in Noto Color Emoji (no flags, no ZWJ sequences).
+- Vary the hook (`line1` uses `*...*` for the yellow highlight), the round pills, `headline`
+  and `hint`, the twist texts and the outro question so runs don't look copy-pasted.
+- `youtube.title`: at most 70 characters, 1–2 emoji, ends with `#shorts`.
+  `youtube.description`: 3–6 short lines (hook, comment call to action, follow line), then
+  `#shorts` plus two relevant hashtags. Honest only: never claim real footage or "not AI".
+  `youtube.tags`: 6–10 search phrases.
+
+A different format is fine when the trend clearly calls for one (would you rather, guess the emoji,
+wait-for-the-twist story): add `engine/<template>.py` following `pick_a_door.py` (same 720x1280
+canvas, 60 s, fonts and `audio.py` helpers), register it in `TEMPLATES` in `make_short.py`, and
+commit it with the episode.
+
+## 5. Render and check
+```
+python3 engine/make_short.py episodes/<file>.json /home/claude/out/stills --stills 1.9 5.6 9.4 14.2 41.6 46.4 51.8 57.0
+python3 engine/make_short.py episodes/<file>.json /home/claude/out/<slug>.mp4
+ffprobe -v error -show_entries format=duration:stream=codec_name,width,height -of compact /home/claude/out/<slug>.mp4
+```
+Look at the stills (text overflow, emoji present, nothing under the right-hand button area at the
+bottom). The file must be 60.0 s, 720x1280, h264 + aac.
+
+## 6. Put the video in the `drop` branch
+Force-push and branch deletion are blocked from the workspace, so `engine/drop.sh` makes a
+normal commit (it creates the branch if it is missing) and prints the raw URL:
+```
+bash /home/claude/wildwildmoments-shorts/engine/drop.sh /home/claude/out/<slug>.mp4
+```
+The URL looks like `https://raw.githubusercontent.com/albanesepietro186-hash/wildwildmoments-shorts/drop/videos/<slug>.mp4`.
+Check it with curl (HTTP 200, same byte size as the local file) before uploading.
+
+## 7. Post with Zapier (YouTube app, connected account = WildWildMoments)
+1. Before uploading, if an earlier attempt in this run may have gone through, look for the title
+   with the YouTube "Find Video" action so nothing is posted twice.
+2. "Upload Video": `video` = raw URL, `title`, `description`, `tags`, `category_id` = 24
+   (Entertainment), `privacy_status` = public, `made_for_kids` = false, `notify_subscribers` = true,
+   `default_language` = en.
+3. "Make API Mutating Request": `PUT https://www.googleapis.com/youtube/v3/videos?part=status`
+   with body `{"id": "<VIDEO_ID>", "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": false,
+   "containsSyntheticMedia": false, "embeddable": true, "license": "youtube", "publicStatsViewable": true}}`.
+4. "Make API GET Request": `https://www.googleapis.com/youtube/v3/videos?part=status,snippet&id=<VIDEO_ID>`
+   and confirm public, madeForKids false, containsSyntheticMedia false.
+
+## 8. Log it
+Append a row to `episodes/log.md`, commit the episode spec and log to `main`, and push.

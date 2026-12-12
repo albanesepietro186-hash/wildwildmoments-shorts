@@ -1,0 +1,31 @@
+{
+  "template": "pick_a_door",
+  "slug": "2026-12-11-only-1-door-is-safe",
+  "trend": "Trap-door / pick-a-door choice games (a trap-door roulette Short was a top-3 Short worldwide this week) + plot-twist reveal format",
+  "seed": 11,
+  "hook": {"line1": "ONLY *1* DOOR", "line2": "IS SAFE", "pill": "PICK FAST", "pill_emoji": "👀"},
+  "rounds": [
+    {"pill": "ROUND 1", "doors": [
+      {"emoji": "🦈", "label": "SHARK TANK", "safe": false},
+      {"emoji": "🍕", "label": "FREE PIZZA FOR LIFE", "safe": true},
+      {"emoji": "🐍", "label": "SNAKE PIT", "safe": false}]},
+    {"pill": "ROUND 2 · HARDER", "doors": [
+      {"emoji": "🌋", "label": "LAVA FLOOR", "safe": false},
+      {"emoji": "🐝", "label": "10,000 BEES", "safe": false},
+      {"emoji": "💰", "label": "$1,000,000", "safe": true}]},
+    {"pill": "FINAL ROUND", "intro": "NO SECOND CHANCES", "doors": [
+      {"emoji": "🐊", "label": "CROCODILES", "safe": false},
+      {"emoji": "👻", "label": "HAUNTED ROOM", "safe": false},
+      {"emoji": "💣", "label": "BOOM", "safe": false}]}
+  ],
+  "twist": {"all_traps": "ALL 3 ARE TRAPS?!", "wait": "WAIT...", "floor": "WAIT... THE FLOOR?!",
+            "plot": "PLOT TWIST:", "reveal": "THE FLOOR WAS THE TRAP DOOR", "faller": "😵", "emoji": "😈"},
+  "outro": {"question": "HOW MANY ROUNDS DID YOU SURVIVE?", "options": ["0", "1", "2"],
+            "sub": "(ROUND 3 WAS RIGGED ", "sub_emoji": "😈", "cta": "COMMENT YOUR SCORE ",
+            "cta_emoji": "👇", "follow": "FOLLOW FOR MORE WILD MOMENTS ", "follow_emoji": "🌪"},
+  "youtube": {
+    "title": "Only 1 Door Is Safe 😱 Can You Survive All 3 Rounds? #shorts",
+    "description": "Only ONE door is safe… and you have 3 seconds to pick 🚪⏱️\nRound 1 is easy. Round 2 is harder. The FINAL ROUND? Nobody saw that twist coming 😈\n\nHow many rounds did you survive? Comment 0, 1 or 2 👇\nFollow @thewildwildmoments for more wild moments 🌪️\n\n#shorts #pickadoor #challenge",
+    "tags": ["pick a door", "only one door is safe", "trap door challenge", "choose a door", "plot twist", "would you rather", "shorts challenge", "wild moments"]
+  }
+}
