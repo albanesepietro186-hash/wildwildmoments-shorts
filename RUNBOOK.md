@@ -80,9 +80,9 @@ existing episode.
 - For a cool-facts Short each beat is usually one fact, drawn as its own vignette. `stamp` can number them
   ("FACT #1", with `"stamp_emoji": "💡"`), `big` holds the number or key word ("*3* HEARTS"), and the twist
   `label` sets up the last fact ("BUT THE CRAZIEST PART?"). The hook still states the most surprising fact.
-- `voice`: `{"engine": "kokoro", "voice": "af_heart", "speed": 0.9}`: Kokoro's warm, lively narrator, the
-  user's vibrant default. `speed` is a length scale (lower is faster; 0.9 = Kokoro speed 1.11). Other lively
-  voices: `am_puck` (energetic male), `af_bella` (bright female). Captions are timed from the speech.
+- `voice`: `{"engine": "kokoro", "voice": "af_bella", "speed": 0.9}`: Bella, a bright, bubbly narrator the user
+  picked on Dec 12 2026 (always use it unless the user changes it). `speed` is a length scale (lower is faster;
+  0.9 = Kokoro speed 1.11). Captions are timed from the speech.
 - Category 24 (Entertainment) as before, unless the user says otherwise.
 - Stills: just `--stills`. The first render takes a minute while the narration is synthesized; clips are cached.
 

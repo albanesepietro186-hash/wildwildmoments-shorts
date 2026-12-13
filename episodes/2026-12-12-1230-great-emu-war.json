@@ -4,7 +4,7 @@
   "trend": "Preview of the narrated history format: the Great Emu War (Western Australia, Nov-Dec 1932), one of the top picks in history-Shorts idea guides ('The Great Emu War, Australia lost to birds'); bizarre-detail-first hook + plot-twist ending",
   "seed": 32,
   "svg": "2026-12-12-1230-great-emu-war.svg",
-  "voice": {"engine": "kokoro", "voice": "af_heart", "speed": 0.9},
+  "voice": {"engine": "kokoro", "voice": "af_bella", "speed": 0.9},
   "particles": "none",
   "stamp_emoji": "📍",
   "hook": {"line1": "AUSTRALIA WENT", "line2": "TO WAR WITH *EMUS*", "view": [1300, 2500, 1.7],

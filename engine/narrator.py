@@ -4,8 +4,8 @@ Default voice (since Dec 12 2026, the user asked for a vibrant narrator instead 
 (`pip install --break-system-packages kokoro-onnx`), an open-weight text-to-speech model with Apache-2.0
 weights, trained only on permissively licensed / non-copyrighted audio, so its voices are generic synthetic
 narrators, not copies of any real person. Its model (~325 MB) and voice pack (~28 MB) are fetched once from the
-kokoro-onnx GitHub release into ~/.cache/wwm-voices. "af_heart" is the default: Kokoro's best-rated voice, warm
-and lively. Every clip gets a light "broadcast" polish (presence lift + gentle compression) so it stays bright and
+kokoro-onnx GitHub release into ~/.cache/wwm-voices. "af_bella" is the default (the user picked it from a sample
+of three on Dec 12 2026): a bright, bubbly female voice. Every clip gets a light "broadcast" polish (presence lift + gentle compression) so it stays bright and
 upfront over the music.
 
 The older voice, still available with engine "piper": Piper (`pip install --break-system-packages piper-tts`) and its LibriTTS "high" voice,
@@ -36,7 +36,7 @@ KOKORO_FILES = {
     "kokoro-v1.0.onnx": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx",
     "voices-v1.0.bin": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin",
 }
-DEFAULT_KOKORO_VOICE = "af_heart"
+DEFAULT_KOKORO_VOICE = "af_bella"
 ONES = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
         "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"]
 TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"]
