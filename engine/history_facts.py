@@ -1,6 +1,6 @@
 """'History Facts' template (60 s, 720x1280), narrated.
 
-One bizarre, TRUE story from history told by a text-to-speech narrator (narrator.py) with big captions:
+One TRUE story or set of cool facts (any subject) told by a text-to-speech narrator (narrator.py) with big captions:
 a hook, 4-8 beats and a twist. Each part is a camera view of one original flat-vector SVG illustration of
 the story (episodes/<slug>.svg), with an optional place/date stamp and a big kinetic fact ("20,000 EMUS").
 Then the narrator asks the comment question over the opening view, so the Short loops.

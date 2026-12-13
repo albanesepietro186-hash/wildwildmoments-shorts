@@ -1,6 +1,6 @@
 # Runbook: make and post one WildWildMoments Short
 
-Each scheduled run (every 3 hours) follows these steps. The run happens in Claude's cloud
+Each scheduled run (every 6 hours) follows these steps. The run happens in Claude's cloud
 workspace; this repo is the hand-off point between that workspace and Zapier.
 
 ## 1. Set up
@@ -10,7 +10,7 @@ workspace; this repo is the hand-off point between that workspace and Zapier.
   Pillow and `rsvg-convert` (renders the reveal_explore SVGs) are already in the workspace; if `rsvg-convert`
   is ever missing, `pip install --break-system-packages cairosvg` and the template uses that instead.
   Fonts live in `assets/fonts` (all SIL OFL).
-- The narrated history Shorts need Piper text-to-speech: `pip install --break-system-packages piper-tts`.
+- The narrated Shorts need Piper text-to-speech: `pip install --break-system-packages piper-tts`.
   `engine/narrator.py` downloads its voice (Piper's LibriTTS "high" model, trained on the LibriTTS audiobook
   corpus, CC BY 4.0) from the Piper GitHub release into `~/.cache/wwm-voices` the first time it runs.
   Don't switch to another Piper voice without checking its MODEL_CARD licence: Lessac and Ryan, for
@@ -19,23 +19,26 @@ workspace; this repo is the hand-off point between that workspace and Zapier.
 ## 2. Research the trend
 - 4–8 web searches for what is trending on YouTube Shorts in the last few days: formats,
   challenges, memes, seasonal moments (sites such as shortstrends.com, blog roundups, news).
-- Read `episodes/log.md` and do not repeat a theme used in the last 48 hours.
+- Read `episodes/log.md` and do not repeat a subject used in the last 7 days, or one that already has an
+  episode in `episodes/`.
 
 ## 3. Pick a concept
-**Every Short is a narrated history Short (the user's choice, Dec 12 2026)**: historically informational,
-"the most bizarre and crazy facts from history with speaking audio". One bizarre, TRUE story from history
-(or 2-3 closely related facts), told by the narrator with captions: the most surprising detail first as the
-hook, the crazy details, then a twist or punchline. Use the `history_facts` template below. Get inspiration
-from what history content is trending on Shorts (guides list favourites such as the Great Emu War, the
-38-minute Anglo-Zanzibar War, the Boston Molasses Flood, the dancing plague of 1518, medieval animal trials,
-the fake country of Poyais), from anniversaries this week and from seasonal history. Don't redo a story that
-already has an episode. Every fact must be true: check each one against at least two reliable sources
-(encyclopedias, museums, universities, national archives, reputable history publishers), use careful words
-where sources disagree ("reportedly", "about", "claimed"), leave out anything you can't confirm twice, and
-list the sources in the spec. Historical people appear only as generic, anonymous cartoon figures (no
-portraits or likenesses), never living people; no gore, graphic violence, mocking of victims or recent
-tragedies. The narrator is a generic synthetic voice: never present it as a real or historical person
-speaking.
+**Every Short is a narrated cool-facts Short (the user's choice, Dec 12 2026; it replaces the bizarre-history
+Shorts)**: mind-blowing, TRUE "cool facts" with speaking audio. Each Short takes one subject (an animal, space,
+the human body, nature, the ocean, weather, science, inventions, food, places, history...) and tells 3-5
+surprising facts about it, or one amazing fact explained step by step: the most surprising fact first as the
+hook, then the facts, then the most mind-blowing one as the twist. Use the `history_facts` template below;
+despite its name it fits any narrated facts story (one illustration with a vignette per fact). Get inspiration
+from what facts content is trending on Shorts ("did you know" animal, space and body facts, "things you didn't
+know about...", facts that sound fake but are true) and from the season. Rotate subjects so the channel
+doesn't feel samey (not two animal Shorts in a row). Every fact must be true: check each one against at least
+two reliable sources (encyclopedias, museums, universities, zoos and aquariums, science agencies such as NASA
+or NOAA, national archives, reputable science or history publishers), use careful words where numbers vary
+("about", "up to", "scientists think"), leave out anything you can't confirm twice, and list the sources in
+the spec. Popular "facts" that are myths (the goldfish's 3-second memory, the Great Wall seen from space...)
+are out unless the Short busts the myth. No health or medical advice, nothing dangerous to copy at home, no
+breaking news, no living people; people appear only as generic, anonymous cartoon figures (no portraits or
+likenesses). The narrator is a generic synthetic voice: never present it as a real person speaking.
 The older templates (pick_a_door, advent_calendar, copy_the_monkey, bottle_stack, bouncy_apple,
 tree_too_big, reveal_explore) stay in the engine but are not used for new Shorts.
 
@@ -63,7 +66,10 @@ existing episode.
   ("THE RESULT?") and a `reveal` that pops on its last sentence. `outro`: `say` (the comment question, read
   aloud), `question`, 2-4 `picks`, `cta`, `follow`. `sources`: at least two URLs.
 - Write years plainly (1932: read "nineteen thirty-two") and quantities with commas (10,000); avoid
-  abbreviations and decimals. "..." makes a dramatic pause. Aim for about 110-130 words of narration: the
+  abbreviations and decimals. "..." makes a dramatic pause.
+- For a cool-facts Short each beat is usually one fact, drawn as its own vignette. `stamp` can number them
+  ("FACT #1", with `"stamp_emoji": "💡"`), `big` holds the number or key word ("*3* HEARTS"), and the twist
+  `label` sets up the last fact ("BUT THE CRAZIEST PART?"). The hook still states the most surprising fact. Aim for about 110-130 words of narration: the
   template speeds the narrator up a little or adds pauses so the story ends about 51-53 s in, and stops with an
   error if the script is too long (cut words).
 - `voice`: `{"speaker": 296, "speed": 0.97}` (a deep, clean male narrator). Captions are timed from the speech.
