@@ -10,11 +10,13 @@ workspace; this repo is the hand-off point between that workspace and Zapier.
   Pillow and `rsvg-convert` (renders the reveal_explore SVGs) are already in the workspace; if `rsvg-convert`
   is ever missing, `pip install --break-system-packages cairosvg` and the template uses that instead.
   Fonts live in `assets/fonts` (all SIL OFL).
-- The narrated Shorts need Piper text-to-speech: `pip install --break-system-packages piper-tts`.
-  `engine/narrator.py` downloads its voice (Piper's LibriTTS "high" model, trained on the LibriTTS audiobook
-  corpus, CC BY 4.0) from the Piper GitHub release into `~/.cache/wwm-voices` the first time it runs.
-  Don't switch to another Piper voice without checking its MODEL_CARD licence: Lessac and Ryan, for
-  example, are research / non-commercial only.
+- The narrator is Kokoro text-to-speech (since Dec 12 2026: the user wants a vibrant narrator, not a bland
+  one): `pip install --break-system-packages kokoro-onnx`. `engine/narrator.py` downloads the Kokoro-82M model
+  (~325 MB) and voice pack (~28 MB) from the kokoro-onnx GitHub release into `~/.cache/wwm-voices` the first
+  time it runs. Kokoro-82M has Apache-2.0 weights and was trained only on permissive / non-copyrighted audio,
+  so its voices are generic synthetic narrators. The old Piper voice (`pip install --break-system-packages
+  piper-tts`, LibriTTS "high", CC BY 4.0) is still there with `"engine": "piper"`; don't switch to another Piper
+  voice without checking its MODEL_CARD licence (Lessac and Ryan, for example, are non-commercial only).
 
 ## 2. Research the trend
 - 4–8 web searches for what is trending on YouTube Shorts in the last few days: formats,
@@ -47,8 +49,9 @@ unexpected reactions", and it must be made only from original animation:
 - Never use real people or celebrities, brands or logos, characters or footage from games, films or
   shows, song lyrics or copyrighted music, real news events, gore, sexual content, or anything
   aimed at young children.
-- Keep it clearly animated: no realistic AI footage and no synthetic human voice. That is what keeps
-  YouTube's "altered or synthetic content" answer of **No** truthful.
+- Keep it clearly animated: no realistic AI footage, and the narrator stays a generic synthetic voice that
+  never imitates or claims to be a real person. That is what keeps YouTube's "altered or synthetic content"
+  answer of **No** truthful.
 
 ## 4. Write the episode spec
 `episodes/<YYYY-MM-DD-HHMM>-<slug>.json` (plus `<same name>.svg` for reveal_explore), copying the shape of an
@@ -66,13 +69,20 @@ existing episode.
   ("THE RESULT?") and a `reveal` that pops on its last sentence. `outro`: `say` (the comment question, read
   aloud), `question`, 2-4 `picks`, `cta`, `follow`. `sources`: at least two URLs.
 - Write years plainly (1932: read "nineteen thirty-two") and quantities with commas (10,000); avoid
-  abbreviations and decimals. "..." makes a dramatic pause.
+  abbreviations and decimals. "..." makes a dramatic pause. Aim for about 140-160 words of narration (the
+  Kokoro narrator talks faster than the old voice): the template speeds the narrator up a little or adds pauses
+  so the story ends about 51-53 s in, and stops with an error if the script is too long (cut words). A script
+  much shorter than that gets long gaps between beats, which kills the energy.
+- Write `say` lines to be read with energy: short punchy sentences, a question to the viewer now and then
+  ("Guess how many?"), "And get this..." before a big one, and "!" on the genuinely surprising facts (the
+  narrator's intonation follows the punctuation). Normal case only: no ALL-CAPS words in `say` (use *stars*
+  for caption emphasis instead).
 - For a cool-facts Short each beat is usually one fact, drawn as its own vignette. `stamp` can number them
   ("FACT #1", with `"stamp_emoji": "💡"`), `big` holds the number or key word ("*3* HEARTS"), and the twist
-  `label` sets up the last fact ("BUT THE CRAZIEST PART?"). The hook still states the most surprising fact. Aim for about 110-130 words of narration: the
-  template speeds the narrator up a little or adds pauses so the story ends about 51-53 s in, and stops with an
-  error if the script is too long (cut words).
-- `voice`: `{"speaker": 296, "speed": 0.97}` (a deep, clean male narrator). Captions are timed from the speech.
+  `label` sets up the last fact ("BUT THE CRAZIEST PART?"). The hook still states the most surprising fact.
+- `voice`: `{"engine": "kokoro", "voice": "af_heart", "speed": 0.9}`: Kokoro's warm, lively narrator, the
+  user's vibrant default. `speed` is a length scale (lower is faster; 0.9 = Kokoro speed 1.11). Other lively
+  voices: `am_puck` (energetic male), `af_bella` (bright female). Captions are timed from the speech.
 - Category 24 (Entertainment) as before, unless the user says otherwise.
 - Stills: just `--stills`. The first render takes a minute while the narration is synthesized; clips are cached.
 

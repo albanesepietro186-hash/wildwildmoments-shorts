@@ -139,7 +139,9 @@ class HistoryFacts(RevealExplore):
                           rnd.uniform(-9, 9), rnd.choice(["#ffd60a", "#ff4d6d", "#3a86ff", "#22c55e", "#ffffff"]),
                           rnd.uniform(7, 12), rnd.uniform(0, 6.28)) for _ in range(90)]
         vo = spec.get("voice", {})
-        self.nar = Narrator(speaker=vo.get("speaker", 296), length_scale=vo.get("speed", 0.92))
+        engine = vo.get("engine", "kokoro")
+        self.nar = Narrator(speaker=vo.get("speaker", 296), engine=engine, voice=vo.get("voice"),
+                            length_scale=vo.get("speed", 0.9 if engine == "kokoro" else 0.92))
         self._plan()
 
     # ------------------------------------------------------------------ timing from the narration

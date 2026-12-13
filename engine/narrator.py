@@ -1,6 +1,14 @@
-"""Spoken narration for the history Shorts.
+"""Spoken narration for the narrated Shorts.
 
-Text-to-speech with Piper (`pip install --break-system-packages piper-tts`) and its LibriTTS "high" voice,
+Default voice (since Dec 12 2026, the user asked for a vibrant narrator instead of a bland one): Kokoro-82M
+(`pip install --break-system-packages kokoro-onnx`), an open-weight text-to-speech model with Apache-2.0
+weights, trained only on permissively licensed / non-copyrighted audio, so its voices are generic synthetic
+narrators, not copies of any real person. Its model (~325 MB) and voice pack (~28 MB) are fetched once from the
+kokoro-onnx GitHub release into ~/.cache/wwm-voices. "af_heart" is the default: Kokoro's best-rated voice, warm
+and lively. Every clip gets a light "broadcast" polish (presence lift + gentle compression) so it stays bright and
+upfront over the music.
+
+The older voice, still available with engine "piper": Piper (`pip install --break-system-packages piper-tts`) and its LibriTTS "high" voice,
 a model trained on the LibriTTS audiobook corpus (CC BY 4.0, https://www.openslr.org/60/), so it is a
 generic synthetic narrator, not a copy of any real person's voice. The voice files (~137 MB) are fetched
 once from the Piper GitHub release into ~/.cache/wwm-voices. Speaker 296 is a deep, clean male narrator.
@@ -23,6 +31,12 @@ VOICE = "en-us-libritts-high"
 VOICE_URL = "https://github.com/rhasspy/piper/releases/download/v0.0.2/voice-en-us-libritts-high.tar.gz"
 CACHE = os.path.expanduser("~/.cache/wwm-voices")
 DEFAULT_SPEAKER = 296
+KOKORO_DIR = "kokoro-v1.0"
+KOKORO_FILES = {
+    "kokoro-v1.0.onnx": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx",
+    "voices-v1.0.bin": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin",
+}
+DEFAULT_KOKORO_VOICE = "af_heart"
 ONES = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
         "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"]
 TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"]
@@ -76,11 +90,53 @@ def ensure_voice():
     return model
 
 
+def ensure_kokoro():
+    d = os.path.join(CACHE, KOKORO_DIR)
+    os.makedirs(d, exist_ok=True)
+    out = []
+    for name, url in KOKORO_FILES.items():
+        path = os.path.join(d, name)
+        if not os.path.exists(path):
+            tmp = path + ".part"
+            subprocess.run(["curl", "-sSL", "--retry", "3", "-o", tmp, url], check=True)
+            os.replace(tmp, path)
+        out.append(path)
+    return out
+
+
+def polish(x):
+    """Brighter, more upfront voice: high-pass, presence lift, gentle 3:1 compression, peak 0.9."""
+    x = A.hp(x, 85).astype(np.float32)
+    x = x + 0.32 * A.bp(x, 2400, 6800).astype(np.float32)
+    x = x / (np.max(np.abs(x)) + 1e-9)
+    win = int(0.025 * A.SR)
+    env = np.sqrt(np.convolve(x * x, np.ones(win) / win, mode="same") + 1e-9)
+    thr = 0.14
+    gain = np.where(env > thr, (thr * (env / thr) ** (1 / 3)) / env, 1.0)
+    gain = np.convolve(gain, np.ones(win) / win, mode="same")
+    x = x * gain
+    return (x / (np.max(np.abs(x)) + 1e-9) * 0.9).astype(np.float32)
+
+
 class Narrator:
-    def __init__(self, speaker=DEFAULT_SPEAKER, length_scale=0.92):
+    """engine "kokoro" (default; voice = a Kokoro voice name) or "piper" (voice = a LibriTTS speaker number).
+    length_scale works the same for both: lower is faster (Kokoro speed = 1 / length_scale)."""
+
+    def __init__(self, speaker=DEFAULT_SPEAKER, length_scale=0.92, engine="kokoro", voice=None):
+        self.engine = engine
         self.speaker, self.length_scale = speaker, length_scale
+        self.kvoice = voice or DEFAULT_KOKORO_VOICE
         self.voice = None
+        self.kokoro = None
         os.makedirs(os.path.join(CACHE, "clips"), exist_ok=True)
+
+    def _kokoro(self):
+        if self.kokoro is None:
+            import warnings
+            warnings.filterwarnings("ignore")
+            from kokoro_onnx import Kokoro
+            self.kokoro = Kokoro(*ensure_kokoro())
+        return self.kokoro
 
     def _load(self):
         if self.voice is None:
@@ -93,10 +149,23 @@ class Narrator:
     def clip(self, sentence, length_scale=None):
         """One sentence -> mono float array at audio.SR (44.1 kHz), cached on disk."""
         ls = round(length_scale or self.length_scale, 3)
-        key = hashlib.sha1(f"{VOICE}|{self.speaker}|{ls}|{speakable(sentence)}".encode()).hexdigest()[:20]
+        if self.engine == "kokoro":
+            key = hashlib.sha1(f"kokoro-v1.0|{self.kvoice}|{ls}|polish1|{speakable(sentence)}".encode()).hexdigest()[:20]
+        else:
+            key = hashlib.sha1(f"{VOICE}|{self.speaker}|{ls}|{speakable(sentence)}".encode()).hexdigest()[:20]
         path = os.path.join(CACHE, "clips", key + ".npy")
         if os.path.exists(path):
             return np.load(path)
+        if self.engine == "kokoro":
+            y, sr = self._kokoro().create(speakable(sentence), voice=self.kvoice, speed=min(1.6, 1.0 / ls), lang="en-us")
+            x = resample_poly(np.asarray(y, np.float32), A.SR, sr).astype(np.float32)
+            env = np.abs(x) > 0.02
+            if env.any():
+                i0, i1 = np.argmax(env), len(x) - np.argmax(env[::-1])
+                x = x[max(0, i0 - 400):min(len(x), i1 + 1200)]
+            x = polish(x)
+            np.save(path, x)
+            return x
         from piper import SynthesisConfig
         buf = io.BytesIO()
         with wave.open(buf, "wb") as w:
