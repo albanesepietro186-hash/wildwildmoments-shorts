@@ -83,6 +83,9 @@ existing episode.
 - `voice`: `{"engine": "kokoro", "voice": "af_bella", "speed": 0.9}`: Bella, a bright, bubbly narrator the user
   picked on Dec 12 2026 (always use it unless the user changes it). `speed` is a length scale (lower is faster;
   0.9 = Kokoro speed 1.11). Captions are timed from the speech.
+- `pronounce` (optional): `{"Phaethon": "Fayethon"}` respells names the voice gets wrong; the narrator reads the
+  respelling, the captions keep the real word. Check a tricky name first with
+  `Narrator()._kokoro().tokenizer.phonemize("Phaethon", "en-us")` (it gave fˈiːθɑːn, "FEE-thahn").
 - Category 24 (Entertainment) as before, unless the user says otherwise.
 - Stills: just `--stills`. The first render takes a minute while the narration is synthesized; clips are cached.
 

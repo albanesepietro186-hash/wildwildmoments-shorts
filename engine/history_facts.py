@@ -141,7 +141,8 @@ class HistoryFacts(RevealExplore):
         vo = spec.get("voice", {})
         engine = vo.get("engine", "kokoro")
         self.nar = Narrator(speaker=vo.get("speaker", 296), engine=engine, voice=vo.get("voice"),
-                            length_scale=vo.get("speed", 0.9 if engine == "kokoro" else 0.92))
+                            length_scale=vo.get("speed", 0.9 if engine == "kokoro" else 0.92),
+                            respell=spec.get("pronounce"))
         self._plan()
 
     # ------------------------------------------------------------------ timing from the narration

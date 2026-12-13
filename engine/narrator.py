@@ -122,13 +122,21 @@ class Narrator:
     """engine "kokoro" (default; voice = a Kokoro voice name) or "piper" (voice = a LibriTTS speaker number).
     length_scale works the same for both: lower is faster (Kokoro speed = 1 / length_scale)."""
 
-    def __init__(self, speaker=DEFAULT_SPEAKER, length_scale=0.92, engine="kokoro", voice=None):
+    def __init__(self, speaker=DEFAULT_SPEAKER, length_scale=0.92, engine="kokoro", voice=None, respell=None):
         self.engine = engine
         self.speaker, self.length_scale = speaker, length_scale
         self.kvoice = voice or DEFAULT_KOKORO_VOICE
+        self.respell = dict(respell or {})   # {"Phaethon": "Fayethon"}: what the voice reads instead (captions keep the word)
         self.voice = None
         self.kokoro = None
         os.makedirs(os.path.join(CACHE, "clips"), exist_ok=True)
+
+    def spoken(self, sentence):
+        """The text the voice actually reads: speakable() plus the episode's respellings for names it gets wrong."""
+        t = speakable(sentence)
+        for word, say in self.respell.items():
+            t = re.sub(r"\b%s\b" % re.escape(word), say, t)
+        return t
 
     def _kokoro(self):
         if self.kokoro is None:
@@ -149,15 +157,16 @@ class Narrator:
     def clip(self, sentence, length_scale=None):
         """One sentence -> mono float array at audio.SR (44.1 kHz), cached on disk."""
         ls = round(length_scale or self.length_scale, 3)
+        spoken = self.spoken(sentence)
         if self.engine == "kokoro":
-            key = hashlib.sha1(f"kokoro-v1.0|{self.kvoice}|{ls}|polish1|{speakable(sentence)}".encode()).hexdigest()[:20]
+            key = hashlib.sha1(f"kokoro-v1.0|{self.kvoice}|{ls}|polish1|{spoken}".encode()).hexdigest()[:20]
         else:
-            key = hashlib.sha1(f"{VOICE}|{self.speaker}|{ls}|{speakable(sentence)}".encode()).hexdigest()[:20]
+            key = hashlib.sha1(f"{VOICE}|{self.speaker}|{ls}|{spoken}".encode()).hexdigest()[:20]
         path = os.path.join(CACHE, "clips", key + ".npy")
         if os.path.exists(path):
             return np.load(path)
         if self.engine == "kokoro":
-            y, sr = self._kokoro().create(speakable(sentence), voice=self.kvoice, speed=min(1.6, 1.0 / ls), lang="en-us")
+            y, sr = self._kokoro().create(spoken, voice=self.kvoice, speed=min(1.6, 1.0 / ls), lang="en-us")
             x = resample_poly(np.asarray(y, np.float32), A.SR, sr).astype(np.float32)
             env = np.abs(x) > 0.02
             if env.any():
@@ -169,7 +178,7 @@ class Narrator:
         from piper import SynthesisConfig
         buf = io.BytesIO()
         with wave.open(buf, "wb") as w:
-            self._load().synthesize_wav(speakable(sentence), w,
+            self._load().synthesize_wav(spoken, w,
                                         syn_config=SynthesisConfig(speaker_id=self.speaker, length_scale=ls))
         buf.seek(0)
         with wave.open(buf) as r:

@@ -1,0 +1,63 @@
+{
+  "template": "history_facts",
+  "slug": "2026-12-13-0024-asteroid-thinks-its-a-comet",
+  "trend": "Cool facts, space: the Geminid meteor shower peaks Dec 13-14 2026 (NASA's Dec 8 2026 viewing guide calls it the strongest annual shower) and its parent, the 'rock comet' asteroid 3200 Phaethon; 'did you know' / facts-that-sound-fake space Shorts; most-surprising-fact hook, mystery twist",
+  "seed": 14,
+  "svg": "2026-12-13-0024-asteroid-thinks-its-a-comet.svg",
+  "voice": {"engine": "kokoro", "voice": "af_bella", "speed": 0.9},
+  "pronounce": {"Phaethon": "Fayethon"},
+  "particles": "none",
+  "stamp_emoji": "💡",
+  "hook": {"line1": "THIS ASTEROID THINKS", "line2": "IT'S A *COMET!*", "view": [1300, 1000, 2.5],
+           "say": "The strongest meteor shower of the year comes from an asteroid... that acts like a *comet*!"},
+  "beats": [
+    {"say": "Most meteor showers come from comets. But the Geminids? They come from a rocky asteroid called *Phaethon*!",
+     "view": [800, 2150, 2.5], "stamp": "FACT #1", "big": "ASTEROID *PHAETHON*"},
+    {"say": "Phaethon dives in closer to the Sun than *Mercury* ever gets!",
+     "view": [900, 3200, 2.6], "stamp": "FACT #2", "big": "CLOSER THAN *MERCURY*"},
+    {"say": "That close, its surface can bake at over *1,300 degrees Fahrenheit*!",
+     "view": [2000, 3200, 2.8], "big": "OVER *1,300°F*"},
+    {"say": "Every December, Earth plows right through the bits it left behind. Guess how fast they hit our air? About *22 miles a second*!",
+     "view": [850, 4150, 2.5], "stamp": "FACT #3", "big": "*22* MILES A SECOND"},
+    {"say": "And the show has grown! In 1862, people saw only 10 to 20 an hour. Now? Up to *120*, on a perfect night!",
+     "view": [1300, 5150, 2.8], "stamp": "FACT #4", "big": "UP TO *120* AN HOUR"},
+    {"say": "Phaethon even grows a tail, like a comet. But in 2023, scientists found it isn't dust at all... it's *sodium gas*!",
+     "view": [1950, 4150, 2.6], "stamp": "FACT #5", "big": "A *SODIUM* TAIL"}
+  ],
+  "twist": {"say": "Today, Phaethon sheds way too little dust to make the Geminids! Scientists think something huge blasted it off, sometime in the last few thousand years... and nobody knows what!",
+            "view": [2000, 2150, 2.6], "label": "BUT THE CRAZIEST PART?", "reveal": "A SPACE *MYSTERY!*"},
+  "outro": {"say": "Have you ever seen a shooting star? Comment below!", "question": "EVER SEEN A *SHOOTING STAR?*",
+            "picks": [["🌠", "YES!"], ["🔭", "NOT YET"]],
+            "cta": "COMMENT BELOW ", "cta_emoji": "👇",
+            "follow": "FOLLOW FOR MORE WILD MOMENTS ", "follow_emoji": "🌪"},
+  "glows": [{"at": [900, 3200], "r": 70, "color": "#ffd166", "twinkle": false},
+            {"at": [1200, 4858], "r": 12, "color": "#ffffff"}, {"at": [1270, 4884], "r": 10, "color": "#fff3c4"},
+            {"at": [1780, 4180], "r": 60, "color": "#ffc21a", "twinkle": false}],
+  "sources": [
+    "https://science.nasa.gov/solar-system/meteors-meteorites/geminids/",
+    "https://www.nasa.gov/blogs/watch-the-skies/2026/12/08/dark-skies-dazzling-streaks-your-guide-to-the-2026-geminids/",
+    "https://www.nasa.gov/solar-system/asteroids-comet-like-tail-is-not-made-of-dust-solar-observatories-reveal/",
+    "https://www.nationalgeographic.com/science/article/geminids-meteor-shower-phaethon-asteroid",
+    "https://www.rmg.co.uk/discover/explore/geminid-meteor-shower-when-and-where-see-it-uk",
+    "https://sciencenews.org/?p=3093851",
+    "https://www.skyatnightmagazine.com/news/3200-phaethon-flyby",
+    "https://earthsky.org/space/phaethon-asteroid-comet/",
+    "https://wikiwand.com/en/articles/3200_Phaethon",
+    "https://arxiv.org/pdf/2303.17625"
+  ],
+  "fact_check": [
+    {"fact": "Strongest annual meteor shower", "sources": ["NASA 2026 Geminids guide: 'the strongest annual meteor shower'", "Science News: more meteors per hour than any other shower of the year"]},
+    {"fact": "Most showers come from comets; the Geminids come from asteroid 3200 Phaethon, which acts like a comet ('rock comet')", "sources": ["NASA Geminids page", "NASA 2023 sodium-tail article", "RMG", "National Geographic", "Science News"]},
+    {"fact": "Phaethon gets closer to the Sun than Mercury (perihelion about 0.14 AU, less than half Mercury's)", "sources": ["Wikipedia 3200 Phaethon", "National Geographic: within half the distance of Mercury", "EarthSky: much closer than Mercury"]},
+    {"fact": "Surface over 1,300 F near the Sun (about 1,340-1,390 F, 730-750 C)", "sources": ["Wikipedia: ~750 C / 1,390 F", "EarthSky: ~730 C / 1,350 F", "Science News: ~1,000 K / 1,340 F"]},
+    {"fact": "Geminids hit the atmosphere at about 22 miles (35 km) per second", "sources": ["NASA Geminids page: 22 miles (35 km) per second", "Science News: 35 km/s"]},
+    {"fact": "First reported in 1862 at only 10-20 an hour; now up to about 120 an hour under perfect conditions", "sources": ["NASA Geminids page: mid-1800s, 10 to 20 per hour", "Science News: 1862, one or two dozen an hour then, more than 100 now", "RMG: first observed 1862, over 120 per hour", "National Geographic: up to 120 per hour"]},
+    {"fact": "Phaethon's comet-like tail is sodium gas, not dust (2023, SOHO/STEREO, Qicheng Zhang)", "sources": ["NASA 2023 article", "National Geographic", "Zhang et al. 2023 (arXiv 2303.17625)"]},
+    {"fact": "Phaethon sheds far too little to make the Geminids; a disruptive event in the last few thousand years is suspected, what it was is a mystery", "sources": ["NASA 2023 article", "Sky at Night (Jewitt)", "Science News: some catastrophe in the recent past"]}
+  ],
+  "youtube": {
+    "title": "This Asteroid Thinks It's a COMET ☄️😳 #shorts #facts #space #geminids #asteroid #didyouknow #comet",
+    "description": "December's Geminid meteor shower comes from an asteroid that acts like a comet… ☄️\nIt dives closer to the Sun than Mercury, bakes at over 1,300°F and grows a tail of sodium gas… and nobody knows how it made all that dust 😳\n\nHave you ever seen a shooting star? Comment below 👇\nFollow @thewildwildmoments for more wild moments 🌪️\n\n#shorts #geminids #meteorshower #asteroid #phaethon #space #spacefacts #astronomy #didyouknow #shootingstars #viral #trending #facts #animation #wildwildmoments",
+    "tags": ["geminids", "geminid meteor shower", "3200 phaethon", "asteroid facts", "space facts", "meteor shower facts", "did you know", "shooting stars", "astronomy facts", "wild moments"]
+  }
+}
