@@ -1,5 +1,7 @@
 # Posted Shorts
 
+> **Moved (Dec 14 2026):** every WildWildMoments video, the runbook and the shared publishing history now live in the private repo `albanesepietro186-hash/WildWildMoments`. This public repo is only the file drop: its `drop` branch holds the latest MP4 for the upload services. Don't log or claim slots here.
+
 | Posted (PT) | Episode | Title | Link | Trend |
 |---|---|---|---|---|
 | 2026-12-11 21:55 | 2026-12-11-only-1-door-is-safe | Only 1 Door Is SAFE 😱 #shorts #pickadoor #trapdoor #plottwist #challenge #funny #viral #animation (retitled 2026-12-11 23:05) | https://youtube.com/shorts/8ASY7hQiZ8g | Trap-door / pick-a-door choice games + plot-twist reveal |

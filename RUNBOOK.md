@@ -1,5 +1,7 @@
 # Runbook: make and post one WildWildMoments Short
 
+> **Moved (Dec 14 2026):** every WildWildMoments video, the runbook and the shared publishing history now live in the private repo `albanesepietro186-hash/WildWildMoments`. This public repo is only the file drop: its `drop` branch holds the latest MP4 for the upload services. Don't log or claim slots here.
+
 Each scheduled run (every 6 hours: 12 AM, 6 AM, 12 PM and 6 PM Pacific; the cloud scheduled task starts each one
 3 minutes early) follows these steps. The run happens in Claude's cloud workspace. This repo is the hand-off point
 and the ONE shared publishing history (`episodes/log.md`) for every device: the cloud runs (the user's iPhone

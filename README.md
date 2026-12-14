@@ -1,5 +1,7 @@
 # wildwildmoments-shorts
 
+> **Moved (Dec 14 2026):** every WildWildMoments video, the runbook and the shared publishing history now live in the private repo `albanesepietro186-hash/WildWildMoments`. This public repo is only the file drop: its `drop` branch holds the latest MP4 for the upload services. Don't log or claim slots here.
+
 Automation for the WildWildMoments YouTube channel: every 6 hours (12 AM, 6 AM, 12 PM and 6 PM Pacific) a
 scheduled Claude run researches what's trending (web + vidIQ), renders an original 60-second 720p animated
 cool-facts Short with the engine here, puts the file on the `drop` branch, and posts it to YouTube through vidIQ
