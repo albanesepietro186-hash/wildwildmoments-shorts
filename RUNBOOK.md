@@ -1,7 +1,9 @@
 # Runbook: make and post one WildWildMoments Short
 
-Each scheduled run (every 6 hours) follows these steps. The run happens in Claude's cloud
-workspace; this repo is the hand-off point between that workspace and Zapier.
+Each scheduled run (every 6 hours: 12 AM, 6 AM, 12 PM and 6 PM Pacific; the cloud scheduled task starts each one
+3 minutes early) follows these steps. The run happens in Claude's cloud workspace. This repo is the hand-off point
+and the ONE shared publishing history (`episodes/log.md`) for every device: the cloud runs (the user's iPhone
+workflow) and any run from the user's PC (AI-Workforce on Orca) both claim their slot and log here.
 
 ## 1. Set up
 - Attach this repo with push access (`add_repo` albanesepietro186-hash / wildwildmoments-shorts) and
@@ -18,14 +20,30 @@ workspace; this repo is the hand-off point between that workspace and Zapier.
   piper-tts`, LibriTTS "high", CC BY 4.0) is still there with `"engine": "piper"`; don't switch to another Piper
   voice without checking its MODEL_CARD licence (Lessac and Ryan, for example, are non-commercial only).
 
+## 1b. Claim the slot (never two jobs for one slot)
+- The slot is the scheduled time this run is for: `YYYY-MM-DD-0000`, `-0600`, `-1200` or `-1800` (Pacific). A run that
+  starts a few minutes before the hour belongs to that hour's slot.
+- `git fetch --depth=20 origin main` and look at `origin/main`: if `episodes/claims/<slot>.txt` exists, or `episodes/log.md`
+  has a row posted less than 4 hours ago, another device or run already has this slot: stop here, quietly.
+- Otherwise create `episodes/claims/<slot>.txt` (one line: who claimed it, the PT time, "cloud" or "pc"), commit it and
+  push to `main` right away. If the push is rejected because someone else pushed, fetch again and re-check before going on.
+- If an earlier run left an episode that was rendered but never posted (its spec is in `episodes/` with no row in
+  `episodes/log.md`, and its file is on the `drop` branch), post that one in this slot instead of making a new Short.
+
 ## 2. Research the trend
 - 4–8 web searches for what is trending on YouTube Shorts in the last few days: formats,
   challenges, memes, seasonal moments (sites such as shortstrends.com, blog roundups, news).
 - Read `episodes/log.md` and do not repeat a subject used in the last 7 days, or one that already has an
   episode in `episodes/`.
-- vidIQ (when the run's prompt asks for it): the latest analysis of this channel and of top animated / facts
-  channels is in `research/vidiq-insights.md`. The vidIQ plan has 150 credits a month (a channel audit costs 10,
-  most lookups 5), so check what changed instead of repeating every call each run, and update the file.
+- vidIQ: the latest analysis of this channel and of top animated / facts channels is in `research/vidiq-insights.md`.
+  The vidIQ plan has 150 credits a month (renews on the 26th); most lookups cost 5 and a channel audit 10, which
+  cannot pay for paid research on 4 runs a day. Credit rule: check `vidiq_balance` (free) every run; the 12 PM run
+  may spend 5 credits on ONE paid lookup (`vidiq_outliers` or `vidiq_trending_videos` with `videoFormat: "short"`
+  for the run's subject, or `vidiq_youtube_search` to prove demand for the picked idea); the other runs use web
+  research only; no run spends when the balance is under 25. Publishing through vidIQ is free. Add what you learned
+  (and the credits used) to `research/vidiq-insights.md`. Never invent trend numbers: quote only what a tool returned.
+- Score the run's ideas (at least 5) on viral potential, audience interest, competition, visual potential and ease of
+  production, pick the strongest, and put the scores in the spec's `trend` text.
 
 ## 3. Pick a concept
 **Every Short is a narrated cool-facts Short (the user's choice, Dec 12 2026; it replaces the bizarre-history
@@ -226,18 +244,32 @@ bash /home/claude/wildwildmoments-shorts/engine/drop.sh /home/claude/out/<slug>.
 The URL looks like `https://raw.githubusercontent.com/albanesepietro186-hash/wildwildmoments-shorts/drop/videos/<slug>.mp4`.
 Check it with curl (HTTP 200, same byte size as the local file) before uploading.
 
-## 7. Post with Zapier (YouTube app, connected account = WildWildMoments)
-1. Before uploading, if an earlier attempt in this run may have gone through, look for the title
-   with the YouTube "Find Video" action so nothing is posted twice.
-2. "Upload Video": `video` = raw URL, `title`, `description`, `tags`, `category_id` = 24
-   (Entertainment), `privacy_status` = public, `made_for_kids` = false, `notify_subscribers` = true,
-   `default_language` = en.
-3. "Make API Mutating Request": `PUT https://www.googleapis.com/youtube/v3/videos?part=status`
-   with body `{"id": "<VIDEO_ID>", "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": false,
-   "containsSyntheticMedia": false, "embeddable": true, "license": "youtube", "publicStatsViewable": true}}`.
-4. "Make API GET Request": `https://www.googleapis.com/youtube/v3/videos?part=status,snippet&id=<VIDEO_ID>`
-   and confirm public, madeForKids false, containsSyntheticMedia false, and that the description
-   still ends with exactly 15 hashtags.
+## 7. Post with vidIQ (since Dec 14 2026)
+Zapier's YouTube connection is not reachable from the cloud runs (and was throttled on Dec 12), and Composio's YouTube
+connection keeps hitting its shared daily API quota (`quotaExceeded`, even after the midnight reset on Dec 14). vidIQ
+publishes to the channel directly (`vidiq_social_account_list` shows WildWildMoments with `canPublish: true`) and is free.
+The user's standing instructions approve posting every finished, checked Short publicly without asking.
+1. If an earlier attempt in this run may have gone through, check `vidiq_social_post_status` for that postId (or the
+   channel's latest uploads) so nothing is posted twice.
+2. `vidiq_video_upload` with `url` = the raw drop URL and `title` = the slug -> `uploadId` (wait until it is ready).
+3. `vidiq_social_post_draft_create`: `media` = `[{"type": "video", "id": uploadId}]`, one YOUTUBE destination with
+   `platformAccountId` "UC3x24GetSw6U1sj-Frl37Kw", `title` = `youtube.title`, `text` = `youtube.description`,
+   `tags` = `youtube.tags`, `categoryId` 24, `privacyStatus` "public". Fix any refusal with `vidiq_social_post_draft_update`.
+4. `vidiq_social_post_publish` with the draft's `postId` and `revision`.
+5. Poll `vidiq_social_post_status` (about every 10-20 s) until the destination is completed and has its link. Only then
+   is the Short posted. A failed or verification-needed destination is a failure: report it (see the scheduled task).
+6. Audience and altered content: the channel's default audience is "not made for kids" (the user switched it), and the
+   Shorts are clearly animated, so YouTube's altered/synthetic answer stays No. When Composio's YouTube connection
+   has quota, also send the status PUT below and the GET check; if it answers `quotaExceeded`, skip it and say so in
+   the log row (never retry in a loop):
+   `PUT https://www.googleapis.com/youtube/v3/videos?part=status` with `{"id": "<VIDEO_ID>", "status": {"privacyStatus":
+   "public", "selfDeclaredMadeForKids": false, "containsSyntheticMedia": false, "embeddable": true, "license": "youtube",
+   "publicStatsViewable": true}}`.
+Fallbacks if vidIQ cannot publish: Zapier (when its connector is in the session: "Upload Video" with the raw URL and the
+spec's youtube block, category 24, public, made_for_kids false, notify_subscribers true, default_language en), then
+Composio's YouTube connection.
 
 ## 8. Log it
-Append a row to `episodes/log.md`, commit the episode spec and log to `main`, and push.
+Append a row to `episodes/log.md` (posted time PT, slug, title, the link YouTube gave, the trend/why, how it was posted,
+any setting that could not be confirmed), commit the episode spec (+ SVG), the log, the claim file and
+`research/vidiq-insights.md` to `main`, and push (fetch/rebase first: another device may have pushed).

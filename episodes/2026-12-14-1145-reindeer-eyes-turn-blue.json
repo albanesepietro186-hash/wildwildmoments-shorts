@@ -1,0 +1,291 @@
+{
+  "template": "history_facts",
+  "slug": "2026-12-14-1145-reindeer-eyes-turn-blue",
+  "trend": "Cool facts, animals + Christmas season: reindeer facts that sound fake (eyes turn from gold to blue in winter, UV vision, noses that glow on heat cameras, clicking feet, seasonal hooves) with the 'Santa's reindeer are probably girls' antler twist. Picked from a vidIQ check on Dec 14: reindeer Shorts pull big seasonal numbers (e.g. 'Reindeer are DIFFERENT' 3.4M views, 'Why do reindeer rub against trees?' 4.0M at 130x its channel, 'All Of Santa's Reindeer Are Female' 892K from a 29.5K-sub channel, Nov 20), and 'weird animal facts' / 'facts that sound fake' Shorts keep breaking out ('Giraffes are Weird...' 169K at 3.3x). Eyes-turn-blue hook chosen over the already-used 'all female' hook, which became the twist. Scored 23/25 vs body facts 17, Mari Lwyd folklore 19, emperor penguins 19, Newgrange solstice 17.",
+  "seed": 14,
+  "svg": "2026-12-14-1145-reindeer-eyes-turn-blue.svg",
+  "voice": {
+    "engine": "kokoro",
+    "voice": "af_bella",
+    "speed": 0.9
+  },
+  "pronounce": {
+    "ultraviolet": "ultra-violet"
+  },
+  "music": {
+    "bpm": 94,
+    "root": 50
+  },
+  "particles": "snow",
+  "stamp_emoji": "🦌",
+  "hook": {
+    "line1": "REINDEER EYES",
+    "line2": "*TURN BLUE?!*",
+    "view": [
+      1300,
+      1000,
+      2.4
+    ],
+    "say": "Reindeer eyes change color... from gold in summer to *blue* in winter!"
+  },
+  "beats": [
+    {
+      "say": "In the dark Arctic winter, the mirror-like layer at the back of their eyes turns *deep blue*... so they can see in the gloom!",
+      "view": [
+        1300,
+        1040,
+        2.9
+      ],
+      "stamp": "FACT #1",
+      "big": "*GOLD* TO *BLUE*",
+      "big_at": 1.4
+    },
+    {
+      "say": "And they can see *ultraviolet light*! Snow reflects it... but lichen and wolf fur soak it up, so they pop out as dark shapes!",
+      "view": [
+        1490,
+        2790,
+        2.5
+      ],
+      "stamp": "FACT #2",
+      "big": "*UV* VISION",
+      "big_at": 0.9
+    },
+    {
+      "say": "That famous red nose? It's kind of real! Reindeer noses are packed with blood vessels... and on heat cameras, they *glow*!",
+      "view": [
+        1440,
+        4200,
+        2.5
+      ],
+      "stamp": "FACT #3",
+      "big": "NOSES THAT *GLOW*",
+      "big_at": 2.2
+    },
+    {
+      "say": "Every step goes *click*! A tendon in their feet snaps over a bone... and the clicks may help the herd stick together in a whiteout!",
+      "view": [
+        790,
+        5640,
+        2.45
+      ],
+      "stamp": "FACT #4",
+      "big": "*CLICK!* *CLICK!*",
+      "big_at": 0.6
+    },
+    {
+      "say": "Even their hooves change! Spongy pads in summer... then in winter, the pads shrink, and the sharp hoof rim *grips the ice*!",
+      "view": [
+        1910,
+        5590,
+        2.45
+      ],
+      "stamp": "FACT #5",
+      "big": "BUILT-IN *ICE GRIPS*",
+      "big_at": 2.4
+    }
+  ],
+  "twist": {
+    "say": "But get this... male reindeer drop their antlers in early winter, while moms-to-be keep theirs until spring! So Santa's reindeer, with antlers on Christmas Eve? They're probably... *girls*!",
+    "view": [
+      1300,
+      7000,
+      2.0
+    ],
+    "label": "BUT THE CRAZIEST PART?",
+    "reveal": "PROBABLY *GIRLS!*"
+  },
+  "outro": {
+    "say": "So... which fact got you? Comment below!",
+    "question": "WHICH FACT *GOT YOU?*",
+    "picks": [
+      [
+        "👀",
+        "BLUE EYES"
+      ],
+      [
+        "👃",
+        "RED NOSE"
+      ],
+      [
+        "🎅",
+        "GIRL TEAM"
+      ]
+    ],
+    "cta": "COMMENT BELOW ",
+    "cta_emoji": "👇",
+    "follow": "FOLLOW FOR MORE WILD MOMENTS ",
+    "follow_emoji": "🌪"
+  },
+  "glows": [
+    {
+      "at": [
+        1134,
+        1017
+      ],
+      "r": 55,
+      "color": "#ffcf4a",
+      "twinkle": false
+    },
+    {
+      "at": [
+        1466,
+        1017
+      ],
+      "r": 55,
+      "color": "#4aa8ff",
+      "twinkle": false
+    },
+    {
+      "at": [
+        850,
+        1250
+      ],
+      "r": 80,
+      "color": "#fff1b0",
+      "twinkle": false
+    },
+    {
+      "at": [
+        1760,
+        1190
+      ],
+      "r": 55,
+      "color": "#fff4cc",
+      "twinkle": false
+    },
+    {
+      "at": [
+        1267,
+        4135
+      ],
+      "r": 34,
+      "color": "#ff4d3d"
+    },
+    {
+      "at": [
+        1654,
+        4299
+      ],
+      "r": 40,
+      "color": "#fff3a0"
+    },
+    {
+      "at": [
+        1640,
+        5314
+      ],
+      "r": 55,
+      "color": "#ffe066",
+      "twinkle": false
+    },
+    {
+      "at": [
+        1820,
+        6490
+      ],
+      "r": 90,
+      "color": "#fff4cc",
+      "twinkle": false
+    }
+  ],
+  "sources": [
+    "https://pubmed.ncbi.nlm.nih.gov/24174115/",
+    "https://www.nationalgeographic.com/animals/article/reindeer-eyes-color-change-season-uv",
+    "https://www.sciencenews.org/blog/wild-things/reindeer-eyes-change-color-winter-darkness",
+    "https://www.scientificamerican.com/article/a-skill-better-than-rudolphs/",
+    "https://www.npr.org/2023/12/20/1220725963/how-reindeer-find-food-in-the-snow",
+    "https://www.amnh.org/explore/news-blogs/caribou-uv-vision-food",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3524369",
+    "https://www.smithsonianmag.com/science-nature/the-scientific-reason-why-reindeer-have-red-noses-166263479/",
+    "https://www.popsci.com/science/do-reindeer-red-noses-real-life",
+    "https://www.uaf.edu/news/archives/news-archives-2002-2010/featured/05/reindeer/sound.php",
+    "https://u.osu.edu/sustainability/2016/12/15/8-tiny-facts-about-reindeer-no-4-reindeer-do-go-click-click-click/",
+    "https://www.cairngormreindeer.co.uk/tag/crackle/",
+    "https://blogs.sandiegozoo.org/2018/12/10/why-reindeer-rule/",
+    "https://www.pbs.org/newshour/science/7-things-didnt-know-reindeer",
+    "https://www.peta.org/features/reindeer-facts/",
+    "https://www.snopes.com/fact-check/reindeer-games",
+    "https://www.fda.gov/AnimalVeterinary/ResourcesforYou/AnimalHealthLiteracy/ucm589230.htm",
+    "https://nationalzoo.si.edu/node/8334",
+    "https://www.ksdk.com/article/news/verify/holiday-verify/claim-that-santas-reindeer-are-all-female-needs-context/536-0b6a596c-9d10-449f-b808-c1b361b5c087"
+  ],
+  "fact_check": [
+    {
+      "fact": "Reindeer eyes change color with the seasons: the reflective layer behind the retina (tapetum lucidum) is gold in summer and deep blue in winter",
+      "sources": [
+        "Stokkan et al. 2013, Proc. R. Soc. B (PubMed 24174115): golden in summer, deep blue in winter",
+        "National Geographic (2013 and 2022): gold in summer, deep rich blue in winter",
+        "Science News, CS Monitor: reindeer eyes change from gold to blue in winter"
+      ]
+    },
+    {
+      "fact": "The winter blue layer makes the eye more sensitive in dim light (at some cost to sharpness)",
+      "sources": [
+        "PubMed 24174115: the blue winter reflection goes with significantly higher retinal sensitivity",
+        "Science News: more scattered light reaches more photoreceptors, raising sensitivity at the cost of acuity",
+        "UCL (Fosbury, 2022): the change gives them better vision in the winter twilight"
+      ]
+    },
+    {
+      "fact": "Reindeer can see ultraviolet light; snow reflects UV while lichen and wolf fur absorb it, so they look dark to a reindeer",
+      "sources": [
+        "Scientific American: lichens and wolf fur absorb UV and stand out against UV-reflecting snow",
+        "NPR (Dominy, Dartmouth): snow reflects UV, wolf hair absorbs it, so a wolf would look much darker to a reindeer",
+        "AMNH: lichens absorb UV and appear black against highly reflective snow"
+      ]
+    },
+    {
+      "fact": "Reindeer noses are packed with blood vessels and show up hot (red) on thermal cameras",
+      "sources": [
+        "BMJ 2012 'Why Rudolph's nose is red' (Ince et al.): nasal vascular density about 25% higher than in humans; infrared image shows a red nose",
+        "Smithsonian: some reindeer have red-tinged noses from densely packed blood vessels",
+        "Popular Science: thermal cameras show how much heat comes from a reindeer's nose"
+      ]
+    },
+    {
+      "fact": "Reindeer click as they walk because a tendon slips over a bone in the foot; the click is thought to help the herd stay together when they can't see each other",
+      "sources": [
+        "University of Alaska Fairbanks: the click comes from tendons in the feet slipping over bones",
+        "San Diego Zoo: a tendon in the hoof clicks as it slips over a foot bone",
+        "Ohio State (sustainability blog): tendons snap over sesamoid bones; experts think it helps herd members stay in touch in poor visibility",
+        "Cairngorm Reindeer Centre: the click keeps the herd together; produced by a tendon slipping over a bone in the back feet"
+      ]
+    },
+    {
+      "fact": "Their hooves change: spongy footpads in summer; in winter the pads shrink and tighten, exposing the sharp hoof rim that cuts into ice and snow",
+      "sources": [
+        "PBS NewsHour: hooves soft in warm months, hard and sharp in winter for breaking through ice",
+        "PETA reindeer facts: pads spongy in summer; in winter they tighten and shrink, exposing the sharp rim",
+        "The Conversation via Cyprus Mail (Julie Old): sponge-like footpads in summer"
+      ]
+    },
+    {
+      "fact": "Males drop their antlers in early winter (about late November to mid-December); pregnant females keep theirs until spring, so Santa's antlered team is probably female (castrated males also keep antlers, hence 'probably')",
+      "sources": [
+        "Snopes, citing the Alaska Department of Fish and Game: males drop antlers late Nov to mid-Dec; females keep theirs until after calving in spring",
+        "FDA: males drop antlers in late fall; females keep theirs through winter until calves are born",
+        "Smithsonian National Zoo: males shed in early winter, pregnant females in late spring",
+        "KSDK Verify: needs context, Santa's reindeer could be females or castrated males"
+      ]
+    }
+  ],
+  "youtube": {
+    "title": "Reindeer Eyes Turn BLUE in Winter 🦌😳 #shorts #facts #reindeer #christmas #animals #didyouknow",
+    "description": "Reindeer eyes change color: gold in summer, deep blue in the dark Arctic winter 🦌👀\nPlus UV vision, noses that glow on heat cameras, clicking feet, shape-shifting hooves… and why Santa's team is probably all girls 🎅\n\nWhich fact got you? Comment below 👇\nFollow @thewildwildmoments for more wild moments 🌪️\n\n#shorts #reindeer #reindeerfacts #christmas #animalfacts #caribou #santa #arctic #didyouknow #weirdfacts #viral #trending #facts #animation #wildwildmoments",
+    "tags": [
+      "reindeer facts",
+      "reindeer eyes",
+      "reindeer eyes change color",
+      "santa's reindeer",
+      "christmas facts",
+      "animal facts",
+      "caribou",
+      "did you know",
+      "weird facts",
+      "wild moments"
+    ],
+    "category_id": 24,
+    "default_language": "en"
+  }
+}

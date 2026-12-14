@@ -1,6 +1,21 @@
 # vidIQ insights
 
-Latest check: 2026-12-13 (run that made `2026-12-13-1744-iceland-has-13-christmas-trolls`). Numbers are vidIQ's at that time.
+Latest check: 2026-12-14 (run that made `2026-12-14-1145-reindeer-eyes-turn-blue`). Numbers are vidIQ's at that time.
+
+## 2026-12-14 check (15 credits: outliers 5, trending 5, YouTube search 5; balance 120 -> 105)
+- Channel: 1,160 subscribers, 16 videos, 135.5K lifetime views.
+- Breakout facts Shorts this month ("animated facts that sound fake did you know"): "One action can change everything...
+  #facts" 1.6M (32x, 12 s), "Ranking the best 'did you know' moments" 496K (274x), "Giraffes are Weird..." 169K (3.3x),
+  "Things they don't teach in school anymore" 80K, "These 2 Animals Have Creepy Hidden Secrets!" 12K in its first day.
+- Fastest-growing "christmas facts you didn't know" Shorts since Nov 20: thin (a Grinch movie-facts Short 166K at
+  ~1.3K views/hour; a FOX Weather white-Christmas Short 6K).
+- "reindeer facts" Shorts by views: "How Big Would Santa's Sleigh Need To Be?" 21.1M (Zack D. Films, 2025), "Why do
+  reindeer rub against trees?" 4.0M (130x), "Reindeer are DIFFERENT" 3.4M, "Why Rudolph's nose is red" 497K, "All Of
+  Santa's Reindeer Are Female" 892K (Nov 20 2026, a 29.5K-sub channel, 3.95x), BBC Earth reindeer adaptations 296K.
+- Took from it: seasonal animal facts with a "sounds fake" hook; the "all female" hook was just used by another
+  channel, so it became the twist and the hook is the gold-to-blue eyes.
+
+## Earlier check: 2026-12-13
 
 ## This channel (WildWildMoments, UC3x24GetSw6U1sj-Frl37Kw)
 - 1,120 subscribers, 15 videos. Shorts, 2026-11-12 to 2026-12-11: 5K views, 2.1K engaged views, average view 0:34
