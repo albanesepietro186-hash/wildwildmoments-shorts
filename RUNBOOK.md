@@ -23,6 +23,9 @@ workspace; this repo is the hand-off point between that workspace and Zapier.
   challenges, memes, seasonal moments (sites such as shortstrends.com, blog roundups, news).
 - Read `episodes/log.md` and do not repeat a subject used in the last 7 days, or one that already has an
   episode in `episodes/`.
+- vidIQ (when the run's prompt asks for it): the latest analysis of this channel and of top animated / facts
+  channels is in `research/vidiq-insights.md`. The vidIQ plan has 150 credits a month (a channel audit costs 10,
+  most lookups 5), so check what changed instead of repeating every call each run, and update the file.
 
 ## 3. Pick a concept
 **Every Short is a narrated cool-facts Short (the user's choice, Dec 12 2026; it replaces the bizarre-history

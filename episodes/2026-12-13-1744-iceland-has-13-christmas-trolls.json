@@ -1,0 +1,306 @@
+{
+  "template": "history_facts",
+  "slug": "2026-12-13-1744-iceland-has-13-christmas-trolls",
+  "trend": "Cool facts, Christmas folklore: Iceland's 13 Yule Lads (one arrives each night, Dec 12-24) and their troll mother Gryla. Chosen from a vidIQ check: the channel's folklore-creature Shorts (El Silbon vs 20 Nightmares ~98K views, El Silbon vs Krampus ~6.5K, Krampus vs The Yule Cat ~4.8K) far outrun its other Shorts (~1-2K), and 'weird things you didn't know about...' / 'facts that sound fake' / 'creepy hidden secrets' facts Shorts are breaking out; most-surprising-fact hook, 1746-ban twist",
+  "seed": 13,
+  "svg": "2026-12-13-1744-iceland-has-13-christmas-trolls.svg",
+  "voice": {
+    "engine": "kokoro",
+    "voice": "af_bella",
+    "speed": 0.9
+  },
+  "pronounce": {
+    "Grýla": "Greela"
+  },
+  "particles": "snow",
+  "stamp_emoji": "🎄",
+  "hook": {
+    "line1": "ICELAND HAS 13",
+    "line2": "*CHRISTMAS TROLLS!*",
+    "view": [
+      1300,
+      1000,
+      2.4
+    ],
+    "say": "Iceland doesn't have one Santa... it has *13 Christmas trolls*!"
+  },
+  "beats": [
+    {
+      "say": "They're called the *Yule Lads*! Starting December twelfth, one sneaks down from the mountains every night... until Christmas Eve!",
+      "view": [
+        1250,
+        1250,
+        3.2
+      ],
+      "stamp": "FACT #1",
+      "big": "*DEC 12* TO *DEC 24*",
+      "big_at": 1.35
+    },
+    {
+      "say": "Kids leave a shoe in the window. Good kids get a little gift. Naughty kids? A *rotten potato*!",
+      "view": [
+        700,
+        2690,
+        3.4
+      ],
+      "stamp": "FACT #2",
+      "big": "A ROTTEN *POTATO!*",
+      "big_at": 3.95
+    },
+    {
+      "say": "And their names? Pure chaos! *Spoon Licker* licks your spoons. *Door Slammer* slams doors all night long!",
+      "view": [
+        1890,
+        2780,
+        2.8
+      ],
+      "stamp": "FACT #3",
+      "big": "*SPOON LICKER*",
+      "big_at": 1.9
+    },
+    {
+      "say": "*Sausage Swiper* hides in the rafters to snatch sausages. And *Window Peeper*? He peeks in your windows!",
+      "view": [
+        1340,
+        4000,
+        2.6
+      ],
+      "big": "*SAUSAGE SWIPER*"
+    },
+    {
+      "say": "Oh, and that's only the famous 13! Old tales list *dozens* of different names!",
+      "view": [
+        650,
+        5250,
+        2.6
+      ],
+      "big": "*DOZENS* OF NAMES",
+      "big_at": 2.2
+    },
+    {
+      "say": "Their mom is even scarier! Legend says *Grýla* stuffs naughty kids in a sack... and eats them!",
+      "view": [
+        1930,
+        5160,
+        2.6
+      ],
+      "stamp": "FACT #4",
+      "big": "MOM *GRÝLA*"
+    },
+    {
+      "say": "These days, they've mellowed out. Some even wear red suits, just like *Santa*!",
+      "view": [
+        650,
+        6100,
+        2.6
+      ],
+      "stamp": "FACT #5",
+      "big": "NOW IN *RED SUITS*",
+      "big_at": 1.8
+    }
+  ],
+  "twist": {
+    "say": "But get this... the old stories were so scary that in 1746, scaring kids with them was officially... *banned*!",
+    "view": [
+      1950,
+      6100,
+      2.6
+    ],
+    "label": "BUT THE CRAZIEST PART?",
+    "reveal": "BANNED IN *1746!*"
+  },
+  "outro": {
+    "say": "So... would you get a gift, or a rotten potato? Comment below!",
+    "question": "GIFT OR *POTATO?*",
+    "picks": [
+      [
+        "🎁",
+        "GIFT!"
+      ],
+      [
+        "🥔",
+        "POTATO"
+      ]
+    ],
+    "cta": "COMMENT BELOW ",
+    "cta_emoji": "👇",
+    "follow": "FOLLOW FOR MORE WILD MOMENTS ",
+    "follow_emoji": "🌪"
+  },
+  "glows": [
+    {
+      "at": [
+        1760,
+        300
+      ],
+      "r": 60,
+      "color": "#fff2c4",
+      "twinkle": false
+    },
+    {
+      "at": [
+        1560,
+        700
+      ],
+      "r": 26,
+      "color": "#ffd27a",
+      "twinkle": false
+    },
+    {
+      "at": [
+        1880,
+        2424
+      ],
+      "r": 40,
+      "color": "#ffd27a",
+      "twinkle": false
+    },
+    {
+      "at": [
+        1260,
+        4430
+      ],
+      "r": 70,
+      "color": "#ff9a3c",
+      "twinkle": false
+    },
+    {
+      "at": [
+        1752,
+        4988
+      ],
+      "r": 12,
+      "color": "#ffe066",
+      "twinkle": false
+    },
+    {
+      "at": [
+        1848,
+        4988
+      ],
+      "r": 12,
+      "color": "#ffe066",
+      "twinkle": false
+    },
+    {
+      "at": [
+        2270,
+        5630
+      ],
+      "r": 50,
+      "color": "#ff8a3d",
+      "twinkle": false
+    },
+    {
+      "at": [
+        1045,
+        5880
+      ],
+      "r": 24,
+      "color": "#ffe066"
+    },
+    {
+      "at": [
+        1660,
+        6016
+      ],
+      "r": 30,
+      "color": "#ffcf6b",
+      "twinkle": false
+    }
+  ],
+  "sources": [
+    "https://www.thjodminjasafn.is/english/christmas/the-jule-lads/",
+    "https://www.smithsonianmag.com/smart-news/meet-the-thirteen-yule-lads-icelands-own-mischievous-santa-clauses-180948162/",
+    "https://en.wikipedia.org/wiki/Icelandic_Christmas_folklore",
+    "https://icelandmonitor.mbl.is/news/culture_and_living/2016/12/20/10_facts_about_the_icelandic_yule_lads",
+    "https://atlasobscura.com/articles/icelands-yule-lads-are-like-13-demented-santas-and-they-are-amazing",
+    "https://www.mentalfloss.com/culture/folklore-mythology/iceland-yule-lads",
+    "https://visitreykjavik.is/index.php/thirteen-footsteps-snow-story-icelands-yule-lads"
+  ],
+  "fact_check": [
+    {
+      "fact": "13 Yule Lads; one comes down from the mountains each night from Dec 12 until Christmas Eve (Dec 24)",
+      "sources": [
+        "National Museum of Iceland: arrival schedule 12-24 Dec, 'Every night until Christmas, a new Yule Lad will visit'",
+        "Wikipedia: 'Each Yule Lad arrives individually... starting 12 December'",
+        "Visit Reykjavik: 'arrive one per night, starting on 12 December'; 'step down from the mountains'",
+        "Iceland Monitor: 'they live in the mountains'"
+      ]
+    },
+    {
+      "fact": "Children put a shoe on the windowsill; good children get a small gift, naughty ones a rotten potato",
+      "sources": [
+        "National Museum of Iceland: shoe on the sill, a small gift each night",
+        "Wikipedia: 'disobedient children will instead find a rotten potato in their shoes'",
+        "Smithsonian: 'They fill the shoe with rotting potatoes'",
+        "Visit Reykjavik / Iceland Monitor: a naughty child may find a potato"
+      ]
+    },
+    {
+      "fact": "Spoon Licker licks spoons; Door Slammer slams doors at night, waking everyone",
+      "sources": [
+        "Smithsonian: Spoon Licker 'licks spoons'; Door Slammer 'slams doors, keeping everyone awake'",
+        "Wikipedia: Door Slammer 'Enjoys slamming doors, especially during the night'",
+        "National Museum of Iceland: names Spoon Licker and Door Slammer"
+      ]
+    },
+    {
+      "fact": "Sausage Swiper hides in the rafters and snatches sausages; Window Peeper peeks through windows",
+      "sources": [
+        "Wikipedia: 'Hides in the rafters and snatches sausages that are being smoked'; Window Peeper 'looks through windows'",
+        "Iceland Monitor (1932 poem): Sausage-Swiper steals sausage from the rafters; Window-Peeper peeks in windows",
+        "Smithsonian: Window Peeper creeps outside windows"
+      ]
+    },
+    {
+      "fact": "The 13 are only the famous ones: old tales record dozens of different Yule Lad names (about 60 are known)",
+      "sources": [
+        "National Museum of Iceland: 'About 60 different names of Yuletide Lads are known'",
+        "Smithsonian: 'Dozens of different names for the Yule Lads appear in different folk tales'"
+      ]
+    },
+    {
+      "fact": "Their mother Gryla: legend says she stuffs naughty children in a sack and eats them",
+      "sources": [
+        "National Museum of Iceland: the Lads are sons of the ogres Gryla and Leppaludi",
+        "Wikipedia: 'hunts children, and carries them home in her giant sack. She devours children'",
+        "Mental Floss: stuffed naughty children in a sack, took them to her cave to boil them",
+        "Smithsonian: 'boils naughty children alive'; Iceland Monitor: 'likes to eat children that do not behave'"
+      ]
+    },
+    {
+      "fact": "Today they have mellowed; some wear red, Santa-style suits",
+      "sources": [
+        "National Museum of Iceland: 'they have mellowed, and they sometimes wear their best, red, suits'",
+        "Wikipedia: 'sometimes shown in the costume traditionally worn by Santa Claus'",
+        "Atlas Obscura: 'dressed in red with sacks of toys'"
+      ]
+    },
+    {
+      "fact": "In 1746 scaring children with Yule Lad stories was officially banned",
+      "sources": [
+        "Wikipedia: 'In 1746, the use of the Yule Lads myths to overly instill fear in children was officially banned'",
+        "Smithsonian: 'in 1746 parents were officially banned from tormenting their kids with monster stories about those particular creatures'",
+        "Atlas Obscura: 'in 1746, a public decree was issued prohibiting parents from scaring their kids with stories of the Yule Lads'",
+        "Mental Floss: 'in 1746, the government issued a decree prohibiting parents from scaring kids with the stories of the Yule Lads'"
+      ]
+    }
+  ],
+  "youtube": {
+    "title": "Iceland Has 13 Christmas TROLLS 🎄😳 #shorts #facts #yulelads #iceland #christmas #folklore #creepy",
+    "description": "Iceland doesn't get one Santa… it gets 13 troll brothers called the Yule Lads 🎄\nSpoon Licker, Door Slammer, Sausage Swiper… a mom who (legend says) eats naughty kids 😳 and a 1746 ban on scaring kids with their stories!\n\nWould you get a gift or a rotten potato? Comment below 👇\nFollow @thewildwildmoments for more wild moments 🌪️\n\n#shorts #yulelads #iceland #christmas #folklore #icelandicfolklore #christmasfacts #mythology #didyouknow #weirdfacts #viral #trending #facts #animation #wildwildmoments",
+    "tags": [
+      "yule lads",
+      "icelandic yule lads",
+      "iceland christmas",
+      "christmas folklore",
+      "gryla",
+      "icelandic folklore",
+      "christmas facts",
+      "did you know",
+      "weird facts",
+      "wild moments"
+    ]
+  }
+}
